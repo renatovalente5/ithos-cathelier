@@ -89,7 +89,7 @@ export const livroEstilos = () => livroCss('lr-botao');
 const RAL_PT = {
   enquadramento: FRASE_RAL,
   supletivoNacional: 'para quem resida fora das áreas dos outros centros',
-  lista: 'A lista actualizada das entidades está no',
+  lista: 'A lista atualizada das entidades está no',
   portal: 'Portal do Consumidor',
 };
 
@@ -120,7 +120,7 @@ export const ralTextoDoSite = () => ralTexto({ ambito: 'nacional', textos: texto
      dois emails -- no MB WAY e no cartão a confirmação segue assim que o
      pagamento entra, no Multibanco segue primeiro o aviso com a referência.
    Os meios de pagamento e o nome do botão ficam como variáveis. */
-const PASSO4_BIBLIOTECA = /^Recebe logo um aviso de recepção por email/;
+const PASSO4_BIBLIOTECA = /^Recebe logo um aviso de receção por email/;
 const PASSO4_SITE = 'Recebe logo um email: o aviso de receção da encomenda ou, assim que o pagamento é confirmado, a confirmação da encomenda com as condições inteiras em anexo (PDF) — sempre antes da entrega.';
 
 function passosPt() {
