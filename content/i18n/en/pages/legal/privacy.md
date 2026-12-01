@@ -1,4 +1,4 @@
-<!-- origem: 9e1a9ff2d16f partes: f64f1fa9ac8a 28df60905360 9b5ed8bfe814 cfdfa782ec35 af48a337b65b 912817ef712a ddfceb99b630 c02bf8b6ba04 -->
+<!-- origem: 9e9289bc540b partes: f64f1fa9ac8a 28df60905360 9b5ed8bfe814 cfdfa782ec35 80bf4fd67910 912817ef712a ddfceb99b630 c02bf8b6ba04 -->
 # Privacy
 
 ## The short version
@@ -47,33 +47,33 @@ Write to [{{EMAIL}}](mailto:{{EMAIL}}) about anything on this page.
   the amount. We never see your bank or card details. If you pay via MB
   WAY, your phone number is also shared with them, as that is how the order
   reaches your mobile.
-- **{{CARRIER}}**, to deliver your order: your name, address and telephone number.
-- **Resend**, to deliver our emails to you: the confirmation includes your
-  name, what you ordered and the delivery address, so Resend handles all of
-  that along the way. If you subscribe to our newsletter, that is also where the
-  list of where we send them is kept (your email and language). Their servers
-  for this domain are located in Ireland.
-- **Cloudflare**, which processes the payment and stores the order from the moment
-  you click **Order and pay** until it is deleted, the photos you upload for pieces
-  with photography, what is kept for withdrawal purposes, the withdrawals made on
-  the website, notification requests, newsletter subscriptions and our resellers'
-  records. It is also through them that the shop's emails are sent, and they are
-  what serve these pages to your browser, which is why you see the request,
-  including your IP address.
-- **Microsoft (Outlook)**, where our mailbox is located: we receive the sheet for
-  each order there (with the photo, if you uploaded one) and the emails you
-  write to us.
+- **{{CARRIER}}**, to deliver the order: your name, address and telephone number.
+- **Resend**, if you subscribe to our newsletter: this is where the list is kept for where we
+  send them (your email and language). It also serves as a backup for our emails: if
+  Cloudflare fails to send one, it goes out via Resend, along with its contents (in
+  the confirmation: your name, what you ordered and the delivery address). Their
+  servers for this domain are located in Ireland.
+- **Cloudflare**, which processes the payment and stores the order from the moment you click
+  **Order and pay** until it is deleted, the photos you upload to pieces with photography,
+  what is kept for
+  retraction purposes, the retractions made on the website, notification requests, newsletter
+  subscriptions and our resellers' records. It is also through them that the shop's emails are sent, including what
+  each one contains (in the confirmation: your name, what you ordered and the delivery address), and it is what
+  serves
+  these pages to your browser, which is why you see the order, including your IP address.
+- **Microsoft (Outlook)**, where our mailbox is located: we receive the sheet for each order there
+  (including the photo, if you uploaded one) and the emails you write to us.
 - **WhatsApp (Meta)**, if you write to us there; and Instagram and Facebook, if
   you follow us or write to us on those networks.
-- Our accountant, and the Tax Authority, for invoices.
+- Our accountant, and the Tax Authority, for invoicing purposes.
 
-The services that actually receive your data, for what purpose, where they are,
-and on what basis they leave the European Union when they do:
+The services that actually receive your data, for what purpose, where they are located, and on what
+basis they leave the European Union when they do:
 
 {{DESTINATARIOS}}
 
-Your data is not sold, and we only send you advertising if you subscribe to our
-newsletter.
+Your data is not sold, and we only send you advertising if you subscribe
+to our newsletter.
 
 ## Cookies and the map
 
