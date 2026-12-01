@@ -96,16 +96,18 @@ durante o tempo que a lei fiscal exige.
   WAY, o seu número de telefone também lhes chega, porque é assim que o pedido
   chega ao seu telemóvel.
 - **{{CARRIER}}**, para entregar a encomenda: o seu nome, morada e telefone.
-- **Resend**, para lhe fazer chegar os nossos emails: a confirmação leva o seu
-  nome, o que encomendou e a morada para onde vai, por isso a Resend trata de
-  tudo isso pelo caminho. Se se inscrever nas novidades, é também lá que fica a
-  lista para onde as enviamos (o seu email e a língua). Os servidores deles
-  para este domínio estão na Irlanda.
+- **Resend**, se se inscrever nas novidades: é lá que fica a lista para onde as
+  enviamos (o seu email e a língua). É também a reserva dos nossos emails: se a
+  Cloudflare falhar a enviar um, ele sai pela Resend, com o que leva (na
+  confirmação, o seu nome, o que encomendou e a morada para onde vai). Os
+  servidores deles para este domínio estão na Irlanda.
 - **Cloudflare**, que corre o pagamento e guarda a encomenda desde o momento em
   que carrega em **Encomendar e pagar** até ser apagada, as fotografias que
   carrega nas peças com fotografia, o que fica dela para a
   retratação, as retratações feitas no site, os pedidos de aviso, as inscrições
-  nas novidades e os registos dos nossos revendedores. É também por ela que saem os emails da loja, e é ela que serve
+  nas novidades e os registos dos nossos revendedores. É também por ela que saem os emails da loja, com o que
+  cada um leva (na confirmação, o seu nome, o que encomendou e a morada para
+  onde vai), e é ela que serve
   estas páginas ao seu browser, por isso vê o pedido, incluindo o seu endereço
   IP.
 - **Microsoft (Outlook)**, onde está a nossa caixa de correio: recebemos lá a

@@ -946,8 +946,8 @@
     "h": "4c7de2c3da6d"
   },
   "destinatarios.f.cloudflare": {
-    "t": "website hosting and delivery (Pages/Workers); technical access logs; domain DNS; and the photographs you upload to the pieces with photography",
-    "h": "1c808928f3ae"
+    "t": "website hosting and delivery (Pages/Workers); technical access logs; domain DNS; sending automated emails (confirmations and notices); and the photographs you upload to the pieces with photography",
+    "h": "c592001000f1"
   },
   "destinatarios.f.microsoft": {
     "t": "mailbox (Microsoft 365/Outlook): the emails you send us and the replies; and the details for each order that reach us by email (name, address, telephone, email, NIF, items and the photograph, if you uploaded one)",
@@ -958,8 +958,8 @@
     "h": "b062e436e424"
   },
   "destinatarios.f.resend": {
-    "t": "sending automated emails (confirmations and notices); and the news list, if you subscribe (your email and language)",
-    "h": "4eab3e6d2f27"
+    "t": "backup for sending automated emails, only when Cloudflare fails; and the news list, if you subscribe (your email and language)",
+    "h": "ce5af2e9c28b"
   },
   "destinatarios.f.ifthenpay": {
     "t": "Multibanco references and MB WAY requests; payments by card, Google Pay and Apple Pay (your name, your email and the amount; for MB WAY, your mobile number)",

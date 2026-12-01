@@ -157,31 +157,41 @@ export function comoSeFazTexto({ shop, abs = (u) => u }) {
 /* --- privacidade: quem recebe mesmo os dados (RGPD, arts. 13.º e 28.º) ---- */
 
 /* Os fornecedores desta loja. A Cloudflare serve o site, corre a API e a zona
-   DNS; a caixa de correio da dona é um Outlook da Microsoft; o mapa é da
-   Google e só carrega ao clique; o WhatsApp, o Instagram e o Facebook são da
-   Meta; os emails saem pela Resend; o pagamento é da ifthenpay. */
+   DNS, e desde 1 dez 2026 envia os emails da loja (o Email Sending); a caixa de
+   correio da dona é um Outlook da Microsoft; o mapa é da Google e só carrega ao
+   clique; o WhatsApp, o Instagram e o Facebook são da Meta; o pagamento é da
+   ifthenpay. A Resend ficou de reserva dos emails e com a lista das novidades:
+   a biblioteca só a conhece como QUEM ENVIA os emails, por isso entra aqui à
+   parte (RESEND, mais abaixo), como o GitHub. */
 export const FORNECEDORES = Object.freeze({
   alojamento: 'cloudflare', dns: 'cloudflare', email: 'microsoft', mapas: 'google',
-  whatsapp: true, instagram: true, facebookPage: true, envioEmails: 'resend', pagamentos: ['ifthenpay'], analytics: null,
+  whatsapp: true, instagram: true, facebookPage: true, envioEmails: null, pagamentos: ['ifthenpay'], analytics: null,
 });
 
 /* O que a biblioteca não diz e esta loja precisa de dizer (acrescentado à
    finalidade dela, nunca no lugar): a folha de cada encomenda chega à caixa
    Outlook; a ifthenpay recebe também os pagamentos por cartão, Google Pay e
-   Apple Pay; a Resend guarda também a lista das novidades. E o GitHub, que a biblioteca só conhece como alojamento (aqui
+   Apple Pay; a Cloudflare envia os emails e guarda as fotografias. E o GitHub, que a biblioteca só conhece como alojamento (aqui
    não o é): guarda o código e os textos do site e constrói-o. */
 const EXTRA_FINALIDADE = {
   microsoft: 'e a folha de cada encomenda, que nos chega por email (nome, morada, telefone, email, NIF, artigos e a fotografia, se carregou uma)',
-  /* As fotografias das peças com fotografia (o Worker: src/fotografias.js). */
-  cloudflare: 'e as fotografias que carrega nas peças com fotografia',
+  /* Os emails da loja (a API: src/email.js, desde 1 dez 2026) e as fotografias
+     das peças com fotografia (o Worker: src/fotografias.js). */
+  cloudflare: 'envio dos emails automáticos (confirmações e avisos); e as fotografias que carrega nas peças com fotografia',
   ifthenpay: 'pagamentos por cartão, Google Pay e Apple Pay (o seu nome, o seu email e o valor; no MB WAY, o seu número de telemóvel)',
-  /* A lista das novidades (src/lib/avisar.mjs; a API, src/lista.js). */
-  resend: 'e a lista das novidades, se se inscrever (o seu email e a língua)',
 };
 const GITHUB = {
   chave: 'github', ...CATALOGO_DESTINATARIOS.github,
   finalidade: 'o código e os textos do site e a sua construção (nunca os dados das encomendas)',
 };
+/* A Resend, desde 1 dez 2026: a reserva dos emails (a API só a usa se a
+   Cloudflare falhar, src/email.js) e a lista das novidades (src/lib/avisar.mjs;
+   a API, src/lista.js). */
+const RESEND = {
+  chave: 'resend', ...CATALOGO_DESTINATARIOS.resend,
+  finalidade: 'reserva do envio dos emails automáticos, só quando a Cloudflare falha; e a lista das novidades, se se inscrever (o seu email e a língua)',
+};
+const PROPRIOS = new Set(['github', 'resend']);
 const PAIS_CHAVE = { EUA: 'eua', 'EUA / Irlanda': 'euaIrlanda', Portugal: 'portugal' };
 const TRANSFERENCIA_PT = {
   DPF: 'EUA: consta da lista do Data Privacy Framework (decisão de adequação da Comissão Europeia)',
@@ -191,7 +201,7 @@ const CABECALHO_PT = { quem: 'Quem', paraQue: 'Para quê', onde: 'Onde', transfe
 
 /** A lista dos destinatários (os da biblioteca e o GitHub), na ordem da página. */
 export function listaDestinatarios() {
-  const lista = destinatarios(FORNECEDORES);
+  const lista = [...destinatarios(FORNECEDORES), RESEND];
   const ordem = ['ifthenpay', 'resend', 'microsoft', 'cloudflare', 'meta', 'google'];
   const ordenada = ordem.map((k) => lista.find((d) => d.chave === k)).filter(Boolean);
   if (ordenada.length !== lista.length) throw new Error('legal-comum: destinatarios() devolveu uma entidade que a página não ordena — rever src/lib/legal.mjs');
@@ -205,7 +215,7 @@ export function destinatariosBloco() {
   for (const v of Object.values(TRANSFERENCIA_PT)) conferirNaBiblioteca(ref, v, 'destinatariosHtml');
   const cab = Object.fromEntries(Object.entries(CABECALHO_PT).map(([k, v]) => [k, frase(`paginas.destinatarios.${k}`, v)]));
   const linhas = listaDestinatarios().map((d) => {
-    const base = d.chave === 'github' ? d.finalidade : (conferirNaBiblioteca(ref, d.finalidade, 'destinatariosHtml'), d.finalidade);
+    const base = PROPRIOS.has(d.chave) ? d.finalidade : (conferirNaBiblioteca(ref, d.finalidade, 'destinatariosHtml'), d.finalidade);
     const fin = frase(`paginas.destinatarios.f.${d.chave}`, EXTRA_FINALIDADE[d.chave] ? `${base}; ${EXTRA_FINALIDADE[d.chave]}` : base);
     const paisChave = PAIS_CHAVE[d.pais];
     if (!paisChave) throw new Error(`legal-comum: país «${d.pais}» sem chave no dicionário (src/lib/legal.mjs, PAIS_CHAVE)`);
