@@ -97,10 +97,8 @@ durante o tempo que a lei fiscal exige.
   chega ao seu telemóvel.
 - **{{CARRIER}}**, para entregar a encomenda: o seu nome, morada e telefone.
 - **Resend**, se se inscrever nas novidades: é lá que fica a lista para onde as
-  enviamos (o seu email e a língua). É também a reserva dos nossos emails: se a
-  Cloudflare falhar a enviar um, ele sai pela Resend, com o que leva (na
-  confirmação, o seu nome, o que encomendou e a morada para onde vai). Os
-  servidores deles para este domínio estão na Irlanda.
+  enviamos (o seu email e a língua). Os servidores deles para este domínio estão
+  na Irlanda.
 - **Cloudflare**, que corre o pagamento e guarda a encomenda desde o momento em
   que carrega em **Encomendar e pagar** até ser apagada, as fotografias que
   carrega nas peças com fotografia, o que fica dela para a

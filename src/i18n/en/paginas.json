@@ -958,8 +958,8 @@
     "h": "b062e436e424"
   },
   "destinatarios.f.resend": {
-    "t": "backup for sending automated emails, only when Cloudflare fails; and the news list, if you subscribe (your email and language)",
-    "h": "ce5af2e9c28b"
+    "t": "the news list, if you subscribe (your email and language)",
+    "h": "4628ae70a960"
   },
   "destinatarios.f.ifthenpay": {
     "t": "Multibanco references and MB WAY requests; payments by card, Google Pay and Apple Pay (your name, your email and the amount; for MB WAY, your mobile number)",

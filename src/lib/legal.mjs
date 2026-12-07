@@ -160,9 +160,9 @@ export function comoSeFazTexto({ shop, abs = (u) => u }) {
    DNS, e desde 1 dez 2026 envia os emails da loja (o Email Sending); a caixa de
    correio da dona é um Outlook da Microsoft; o mapa é da Google e só carrega ao
    clique; o WhatsApp, o Instagram e o Facebook são da Meta; o pagamento é da
-   ifthenpay. A Resend ficou de reserva dos emails e com a lista das novidades:
-   a biblioteca só a conhece como QUEM ENVIA os emails, por isso entra aqui à
-   parte (RESEND, mais abaixo), como o GitHub. */
+   ifthenpay. A Resend ficou só com a lista das novidades (a reserva dos
+   emails saiu a 7 dez 2026): a biblioteca só a conhece como QUEM ENVIA os
+   emails, por isso entra aqui à parte (RESEND, mais abaixo), como o GitHub. */
 export const FORNECEDORES = Object.freeze({
   alojamento: 'cloudflare', dns: 'cloudflare', email: 'microsoft', mapas: 'google',
   whatsapp: true, instagram: true, facebookPage: true, envioEmails: null, pagamentos: ['ifthenpay'], analytics: null,
@@ -184,12 +184,12 @@ const GITHUB = {
   chave: 'github', ...CATALOGO_DESTINATARIOS.github,
   finalidade: 'o código e os textos do site e a sua construção (nunca os dados das encomendas)',
 };
-/* A Resend, desde 1 dez 2026: a reserva dos emails (a API só a usa se a
-   Cloudflare falhar, src/email.js) e a lista das novidades (src/lib/avisar.mjs;
-   a API, src/lista.js). */
+/* A Resend: só a lista das novidades (src/lib/avisar.mjs; a API,
+   src/lista.js). De 1 a 7 dez 2026 foi também a reserva dos emails da loja;
+   saiu, e esses saem só pela Cloudflare (a API, src/email.js). */
 const RESEND = {
   chave: 'resend', ...CATALOGO_DESTINATARIOS.resend,
-  finalidade: 'reserva do envio dos emails automáticos, só quando a Cloudflare falha; e a lista das novidades, se se inscrever (o seu email e a língua)',
+  finalidade: 'a lista das novidades, se se inscrever (o seu email e a língua)',
 };
 const PROPRIOS = new Set(['github', 'resend']);
 const PAIS_CHAVE = { EUA: 'eua', 'EUA / Irlanda': 'euaIrlanda', Portugal: 'portugal' };

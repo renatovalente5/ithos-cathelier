@@ -1,4 +1,4 @@
-<!-- origem: 9e9289bc540b partes: f64f1fa9ac8a 28df60905360 9b5ed8bfe814 cfdfa782ec35 80bf4fd67910 912817ef712a ddfceb99b630 c02bf8b6ba04 -->
+<!-- origem: e3fb9419f5c6 partes: f64f1fa9ac8a 28df60905360 9b5ed8bfe814 cfdfa782ec35 4fe4a89c6c39 912817ef712a ddfceb99b630 c02bf8b6ba04 -->
 # Privacy
 
 ## The short version
@@ -48,11 +48,9 @@ Write to [{{EMAIL}}](mailto:{{EMAIL}}) about anything on this page.
   WAY, your phone number is also shared with them, as that is how the order
   reaches your mobile.
 - **{{CARRIER}}**, to deliver the order: your name, address and telephone number.
-- **Resend**, if you subscribe to our newsletter: this is where the list is kept for where we
-  send them (your email and language). It also serves as a backup for our emails: if
-  Cloudflare fails to send one, it goes out via Resend, along with its contents (in
-  the confirmation: your name, what you ordered and the delivery address). Their
-  servers for this domain are located in Ireland.
+- **Resend**, if you subscribe to our newsletter: this is where the list we send
+  it to is kept (your email and language). Their servers for this domain are
+  located in Ireland.
 - **Cloudflare**, which processes the payment and stores the order from the moment you click
   **Order and pay** until it is deleted, the photos you upload to pieces with photography,
   what is kept for
