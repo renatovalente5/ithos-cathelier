@@ -21,7 +21,7 @@ import {
   VERSAO, LIVRO_URL, livroReclamacoes, livroCss,
   ralHtml, ralTexto, FRASE_RAL,
   AVISO_RETOMA, COMO_SE_FAZ_A_ENCOMENDA, BOTAO_ENCOMENDA,
-  destinatarios, destinatariosHtml, CATALOGO_DESTINATARIOS,
+  destinatarios, destinatariosHtml, CATALOGO_DESTINATARIOS, nomeDestinatario,
   textoDefinicoesCookies, esc as escBiblioteca,
 } from '../../legal-comum/index.mjs';
 import { t, lingua, LOCALE, ORIGEM } from './i18n.mjs';
@@ -208,7 +208,11 @@ export function listaDestinatarios() {
   return [...ordenada, GITHUB];
 }
 
-/** A tabela dos destinatários, com as palavras pelo dicionário. */
+/** A tabela dos destinatários, com as palavras pelo dicionário. Os nomes das
+    entidades não passam pelo dicionário: vêm da biblioteca na língua da página
+    (nomeDestinatario, legal-comum v1.1.6). Até 7 dez 2026 saíam sempre em
+    português, e a página em inglês dizia «contraente na UE». Uma língua sem
+    nomes na biblioteca pára a construção. */
 export function destinatariosBloco() {
   const ref = destinatariosHtml(FORNECEDORES);
   for (const v of Object.values(CABECALHO_PT)) conferirNaBiblioteca(ref, v, 'destinatariosHtml');
@@ -222,7 +226,7 @@ export function destinatariosBloco() {
     const pais = frase(`paginas.destinatarios.pais.${paisChave}`, d.pais);
     if (!TRANSFERENCIA_PT[d.transferencia]) throw new Error(`legal-comum: transferência «${d.transferencia}» de ${d.nome} sem texto conferido (src/lib/legal.mjs)`);
     const tr = frase(`paginas.destinatarios.${d.transferencia}`, TRANSFERENCIA_PT[d.transferencia]);
-    return `<tr><td>${esc(d.nome)}</td><td>${esc(fin)}</td><td>${esc(pais)}</td><td>${esc(tr)}</td></tr>`;
+    return `<tr><td>${esc(nomeDestinatario(d, lingua()))}</td><td>${esc(fin)}</td><td>${esc(pais)}</td><td>${esc(tr)}</td></tr>`;
   });
   return [
     `<div class="table-wrap"><table class="destinatarios" lang="${LOCALE[lingua()]}">`,
