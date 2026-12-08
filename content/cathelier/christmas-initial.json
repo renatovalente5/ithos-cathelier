@@ -20,6 +20,44 @@
   "cover": "01",
   "options": [
     {
+      "id": "fita",
+      "name": "Fita",
+      "type": "choice",
+      "required": true,
+      "personalises": false,
+      "values": [
+        {
+          "id": "dourada",
+          "name": "Dourada",
+          "extra": 0
+        },
+        {
+          "id": "xadrez",
+          "name": "Xadrez",
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "id": "material",
+      "name": "Nome em",
+      "type": "choice",
+      "required": true,
+      "personalises": false,
+      "values": [
+        {
+          "id": "acrilico-branco",
+          "name": "Acrílico branco",
+          "extra": 0
+        },
+        {
+          "id": "acrilico-dourado",
+          "name": "Acrílico dourado",
+          "extra": 0
+        }
+      ]
+    },
+    {
       "id": "name",
       "name": "Nome",
       "type": "text",
