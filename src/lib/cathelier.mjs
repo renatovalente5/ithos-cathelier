@@ -529,7 +529,7 @@ export function piece({ p, all: everything, shop, occasions, identity }) {
       </div>
       <p class="product__total" data-product-total${variaOPreco(p) ? '' : ` data-preco-mostrado="${esc(p.price)}"`} aria-live="polite" hidden></p>
     </form>
-    ${(p.options ?? []).some((o) => (o.values ?? []).some((v) => v.available === false)) ? janelaDoAviso(p.slug) : ''}
+    ${(p.options ?? []).some((o) => (o.values ?? []).some((v) => v.available === false)) ? janelaDoAviso(p.slug, 'cathelier') : ''}
 
     <div class="reassure">
       ${/* Aqui dizia «madeira de florestas com gestão responsável». Desde 27 set

@@ -15,8 +15,12 @@
 import { esc } from './html.mjs';
 import { icon } from './icons.mjs';
 import { t } from './i18n.mjs';
+import { brandPath } from './shell.mjs';
 
-export function janelaDoAviso(slug) {
+/* A política de privacidade na roupa da loja onde se está: numa peça da
+   cathelier é /cathelier/legal/privacy/ (o check-output recusa a outra). Só
+   se viu a 8 dez 2026, na primeira escolha esgotada de uma peça da cathelier. */
+export function janelaDoAviso(slug, brand = 'ithos') {
   return `<dialog class="avisar" data-avisar data-produto="${esc(slug)}" aria-labelledby="avisar-titulo">
       <form method="dialog"><button class="avisar__fechar" value="fechar" aria-label="${esc(t('paginas.avisar.fechar'))}">${icon('close', 20)}</button></form>
       <form class="avisar__form" data-avisar-form novalidate>
@@ -28,7 +32,7 @@ export function janelaDoAviso(slug) {
         <label class="avisar__novidades"><input type="checkbox" name="novidades"><span>${esc(t('paginas.avisar.novidades'))}</span></label>
         <button class="btn btn--wide" type="submit" data-avisar-enviar>${esc(t('paginas.avisar.enviar'))}</button>
         <p class="avisar__nota" data-avisar-nota role="status" hidden></p>
-        <p class="avisar__legal">${esc(t('paginas.avisar.legal'))} <a href="/legal/privacy/">${esc(t('paginas.avisar.privacidade'))}</a></p>
+        <p class="avisar__legal">${esc(t('paginas.avisar.legal'))} <a href="${esc(brandPath('/legal/privacy/', brand))}">${esc(t('paginas.avisar.privacidade'))}</a></p>
       </form>
     </dialog>`;
 }

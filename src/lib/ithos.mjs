@@ -419,7 +419,7 @@ export function product({ p, all, shop, identity, shipping }) {
           cima, e não se repete (o shop.js esconde-o). Com um intervalo de
           preços, mostra-se sempre. */ ''}<p class="product__total" data-product-total${high > low ? '' : ` data-preco-mostrado="${esc(low)}"`} aria-live="polite" hidden></p>
     </form>
-    ${(p.options ?? []).some((o) => (o.values ?? []).some((v) => v.available === false)) ? janelaDoAviso(p.slug) : ''}
+    ${(p.options ?? []).some((o) => (o.values ?? []).some((v) => v.available === false)) ? janelaDoAviso(p.slug, 'ithos') : ''}
 
     <div class="reassure">
       ${/* Aqui havia uma FOLHA ao lado de «Pinho maciço e tintas de base
