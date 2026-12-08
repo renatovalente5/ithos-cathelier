@@ -35,6 +35,11 @@
           "id": "xadrez",
           "name": "Xadrez",
           "extra": 0
+        },
+        {
+          "id": "veludo-vermelho",
+          "name": "Veludo vermelho",
+          "extra": 0
         }
       ]
     },
