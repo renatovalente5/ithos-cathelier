@@ -27,7 +27,8 @@
         {
           "id": "redonda",
           "name": "Redonda",
-          "extra": 0
+          "extra": 0,
+          "available": false
         },
         {
           "id": "tampa-dourada",
