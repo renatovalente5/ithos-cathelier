@@ -20,8 +20,9 @@
     "h": "fd06bdb78083"
   },
   "options.fita.values.xadrez.name": {
-    "t": "Checkered",
-    "h": "896470333ae3"
+    "t": "Tartan",
+    "h": "896470333ae3",
+    "fixo": true
   },
   "options.material.name": {
     "t": "Name in",
