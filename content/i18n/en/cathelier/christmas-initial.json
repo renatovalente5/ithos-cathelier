@@ -11,6 +11,30 @@
     "t": "Our personalised initials are made from pine plywood, where the natural beauty of wood meets the delicacy of a name in gold or white acrylic, carefully placed in the centre of the letter.\nEach initial receives a final touch with a meticulously chosen ribbon: tartan, gold, or red velvet, for an elegant, cosy, and charming result.\nA unique piece, designed to personalise your Christmas tree, decorate a gift, or add a special detail to your home decor.",
     "h": "50b8adcfe8f0"
   },
+  "options.fita.name": {
+    "t": "Ribbon",
+    "h": "c1e2ce2e8489"
+  },
+  "options.fita.values.dourada.name": {
+    "t": "Gold",
+    "h": "fd06bdb78083"
+  },
+  "options.fita.values.xadrez.name": {
+    "t": "Checkered",
+    "h": "896470333ae3"
+  },
+  "options.material.name": {
+    "t": "Name in",
+    "h": "763dc588ecd6"
+  },
+  "options.material.values.acrilico-branco.name": {
+    "t": "White acrylic",
+    "h": "51aab8fd4e7e"
+  },
+  "options.material.values.acrilico-dourado.name": {
+    "t": "Gold acrylic",
+    "h": "6e761d6bd990"
+  },
   "options.name.name": {
     "t": "Name",
     "h": "5086900635fe"
