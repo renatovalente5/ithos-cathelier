@@ -240,7 +240,7 @@
   "destinatarios.f.google": "mapa incorporado, carregado só depois do seu clique (endereço IP e cookies da Google)",
   "destinatarios.f.resend": "a lista das novidades, se se inscrever (o seu email e a língua)",
   "destinatarios.f.ifthenpay": "referências Multibanco e pedidos MB WAY; pagamentos por cartão, Google Pay e Apple Pay (o seu nome, o seu email e o valor; no MB WAY, o seu número de telemóvel)",
-  "destinatarios.f.meta": "conversas pelo WhatsApp (o seu número e as mensagens); perfil no Instagram e as suas estatísticas (co-responsabilidade «Page Insights»); página no Facebook e as suas estatísticas (co-responsabilidade «Page Insights»)",
+  "destinatarios.f.meta": "conversas pelo WhatsApp (o seu número e as mensagens); perfil no Instagram e as suas estatísticas (corresponsabilidade «Page Insights»); página no Facebook e as suas estatísticas (corresponsabilidade «Page Insights»)",
   "destinatarios.f.github": "o código e os textos do site e a sua construção (nunca os dados das encomendas)",
   "cookies.mapa": "O mapa da página de contactos só é carregado dos servidores da Google depois de carregar em «{botao}», e essa escolha fica guardada no seu aparelho (localStorage) até a retirar em «{retirar}».",
   "cookies.retirar": "Para retirar a autorização que deu ao mapa, carregue em «{retirar}» junto ao mapa: a escolha é apagada do seu aparelho e o mapa deixa de ser carregado na hora. Pode voltar a autorizá-lo quando quiser, com um clique no mapa.",
