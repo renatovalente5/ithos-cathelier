@@ -1,0 +1,44 @@
+{
+  "name": "Estrela com nome em acrílico",
+  "price": 4,
+  "published": true,
+  "featured": false,
+  "order": 440,
+  "made": "to_order",
+  "occasion": "christmas",
+  "alsoIn": [],
+  "summary": "Estrela em madeira com «Feliz Natal» gravado a laser e o nome em acrílico dourado.",
+  "text": "Estrela em madeira com «Feliz Natal» gravado a laser, o nome em acrílico dourado e fita dourada ondulada.",
+  "photoFolder": "merry-christmas-star",
+  "photos": [
+    "01",
+    "02"
+  ],
+  "cover": "01",
+  "options": [
+    {
+      "id": "name",
+      "name": "Nome",
+      "type": "text",
+      "required": true,
+      "personalises": true,
+      "max": 12,
+      "extra": 0,
+      "example": "Constança"
+    }
+  ],
+  "gpsr": {
+    "type": "",
+    "batch": "",
+    "warnings": [
+      "É um enfeite e não um brinquedo: pendure-o fora do alcance de crianças pequenas, que o podem pôr na boca."
+    ]
+  },
+  "seo": {
+    "title": "",
+    "description": ""
+  },
+  "videos": [
+    "vmxhol7l51p.mp4"
+  ]
+}

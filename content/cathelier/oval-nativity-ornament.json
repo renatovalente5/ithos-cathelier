@@ -1,0 +1,33 @@
+{
+  "name": "Pendente presépio oval",
+  "price": 6,
+  "published": true,
+  "featured": false,
+  "order": 410,
+  "made": "to_order",
+  "occasion": "christmas",
+  "alsoIn": [],
+  "summary": "Pendente oval em madeira com o presépio gravado a laser e laço de fita dourada.",
+  "text": "Pendente oval em madeira com a Sagrada Família gravada a laser e um laço de fita dourada. Para pendurar na árvore de Natal ou para oferecer.",
+  "photoFolder": "oval-nativity-ornament",
+  "photos": [
+    "01",
+    "02"
+  ],
+  "cover": "01",
+  "options": [],
+  "gpsr": {
+    "type": "",
+    "batch": "",
+    "warnings": [
+      "É um enfeite e não um brinquedo: pendure-o fora do alcance de crianças pequenas, que o podem pôr na boca."
+    ]
+  },
+  "seo": {
+    "title": "",
+    "description": ""
+  },
+  "videos": [
+    "vmxhol3s92l.mp4"
+  ]
+}

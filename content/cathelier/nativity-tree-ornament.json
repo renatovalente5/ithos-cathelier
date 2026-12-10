@@ -1,0 +1,33 @@
+{
+  "name": "Pendente árvore de Natal presépio",
+  "price": 6,
+  "published": true,
+  "featured": false,
+  "order": 430,
+  "made": "to_order",
+  "occasion": "christmas",
+  "alsoIn": [],
+  "summary": "Árvore de Natal em madeira com o presépio gravado a laser, fita de veludo vermelho e guizo dourado.",
+  "text": "Pendente em forma de árvore de Natal, em madeira, com a Sagrada Família gravada a laser, fita de veludo vermelho e guizo dourado.",
+  "photoFolder": "nativity-tree-ornament",
+  "photos": [
+    "01",
+    "02"
+  ],
+  "cover": "01",
+  "options": [],
+  "gpsr": {
+    "type": "",
+    "batch": "",
+    "warnings": [
+      "É um enfeite e não um brinquedo: pendure-o fora do alcance de crianças pequenas, que o podem pôr na boca."
+    ]
+  },
+  "seo": {
+    "title": "",
+    "description": ""
+  },
+  "videos": [
+    "vmxhol6uppa.mp4"
+  ]
+}
