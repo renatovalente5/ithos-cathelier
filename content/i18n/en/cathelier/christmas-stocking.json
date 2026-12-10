@@ -1,0 +1,26 @@
+{
+  "name": {
+    "t": "Christmas Stocking with name",
+    "h": "ed4b8cf3136d"
+  },
+  "summary": {
+    "t": "Wooden Christmas stocking with laser-engraved name and red gingham ribbon.",
+    "h": "57e793b7ef85"
+  },
+  "text": {
+    "t": "Wooden Christmas stocking with name laser-engraved on the cuff and red and white gingham ribbon. One for every member of the family.",
+    "h": "67b93f527fb4"
+  },
+  "options.name.name": {
+    "t": "Name",
+    "h": "5086900635fe"
+  },
+  "options.name.example": {
+    "t": "Matilde",
+    "h": "6ac510aadd94"
+  },
+  "gpsr.warnings.0": {
+    "t": "This is an ornament and not a toy: hang it out of reach of young children, who may put it in their mouths.",
+    "h": "ded79a9ab86f"
+  }
+}

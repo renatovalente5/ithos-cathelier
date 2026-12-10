@@ -1,0 +1,26 @@
+{
+  "name": {
+    "t": "Star with acrylic name",
+    "h": "dfa17ade1f4b"
+  },
+  "summary": {
+    "t": "Wooden star with laser-engraved «Merry Christmas» and a golden acrylic name.",
+    "h": "e5b87907e1da"
+  },
+  "text": {
+    "t": "Wooden star with laser-engraved «Merry Christmas», a golden acrylic name and wavy golden ribbon.",
+    "h": "7376be0142e4"
+  },
+  "options.name.name": {
+    "t": "Name",
+    "h": "5086900635fe"
+  },
+  "options.name.example": {
+    "t": "Constança",
+    "h": "fcc094f8321c"
+  },
+  "gpsr.warnings.0": {
+    "t": "This is an ornament and not a toy: hang it out of reach of small children, who may put it in their mouths.",
+    "h": "ded79a9ab86f"
+  }
+}
