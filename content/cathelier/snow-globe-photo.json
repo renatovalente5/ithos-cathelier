@@ -18,6 +18,25 @@
   "cover": "03",
   "options": [
     {
+      "id": "modelo",
+      "name": "Modelo",
+      "type": "choice",
+      "required": true,
+      "personalises": false,
+      "values": [
+        {
+          "id": "neve",
+          "name": "Neve",
+          "extra": 0
+        },
+        {
+          "id": "reto",
+          "name": "Reto",
+          "extra": 0
+        }
+      ]
+    },
+    {
       "id": "foto",
       "name": "Fotografia",
       "type": "photo",
