@@ -11,6 +11,18 @@
     "t": "Personalised Snow Globe with Photograph, a decorative piece made from pine plywood, personalised with a special photograph and a message on a golden acrylic plate. Featuring a decorative velvet or tartan fabric ribbon and a delicate golden bell, it is a unique and charming keepsake, perfect for celebrating Christmas and preserving your most special family moments.",
     "h": "68188160ebfe"
   },
+  "options.modelo.name": {
+    "t": "Model",
+    "h": "a5ab3212dad1"
+  },
+  "options.modelo.values.neve.name": {
+    "t": "Snow",
+    "h": "9882a84fbee7"
+  },
+  "options.modelo.values.reto.name": {
+    "t": "Straight",
+    "h": "eaa7753ac325"
+  },
   "options.foto.name": {
     "t": "Photo",
     "h": "693ad51426e0"
