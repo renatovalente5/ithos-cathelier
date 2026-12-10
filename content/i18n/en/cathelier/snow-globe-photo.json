@@ -12,8 +12,9 @@
     "h": "68188160ebfe"
   },
   "options.modelo.name": {
-    "t": "Model",
-    "h": "a5ab3212dad1"
+    "t": "Style",
+    "h": "a5ab3212dad1",
+    "fixo": true
   },
   "options.modelo.values.neve.name": {
     "t": "Snow",
