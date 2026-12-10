@@ -4,12 +4,14 @@
     "h": "dfa17ade1f4b"
   },
   "summary": {
-    "t": "Wooden star with laser-engraved «Merry Christmas» and a golden acrylic name.",
-    "h": "e5b87907e1da"
+    "t": "Wooden star with «Feliz Natal» (Merry Christmas) laser-engraved and the name in gold acrylic.",
+    "h": "e5b87907e1da",
+    "fixo": true
   },
   "text": {
-    "t": "Wooden star with laser-engraved «Merry Christmas», a golden acrylic name and wavy golden ribbon.",
-    "h": "7376be0142e4"
+    "t": "Wooden star with «Feliz Natal» (Merry Christmas) laser-engraved, the name in gold acrylic and a wavy gold ribbon.",
+    "h": "7376be0142e4",
+    "fixo": true
   },
   "options.name.name": {
     "t": "Name",
