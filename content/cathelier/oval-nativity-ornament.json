@@ -2,7 +2,7 @@
   "name": "Pendente presépio oval",
   "price": 6,
   "published": true,
-  "featured": false,
+  "featured": true,
   "order": 410,
   "made": "to_order",
   "occasion": "christmas",
