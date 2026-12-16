@@ -64,6 +64,11 @@
           "id": "9-pessas",
           "name": "9 pessas",
           "extra": 2.5
+        },
+        {
+          "id": "10-pessas",
+          "name": "10 pessas",
+          "extra": 3
         }
       ],
       "help": "Mais de 8? Fale connosco: fazemos a bola maior, para caberem todos."
