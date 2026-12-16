@@ -59,6 +59,11 @@
           "id": "oito",
           "name": "8 pessoas",
           "extra": 2
+        },
+        {
+          "id": "9-pessas",
+          "name": "9 pessas",
+          "extra": 2.5
         }
       ],
       "help": "Mais de 8? Fale connosco: fazemos a bola maior, para caberem todos."
