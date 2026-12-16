@@ -1,4 +1,4 @@
-<!-- origem: e3fb9419f5c6 partes: f64f1fa9ac8a 28df60905360 9b5ed8bfe814 cfdfa782ec35 4fe4a89c6c39 912817ef712a ddfceb99b630 c02bf8b6ba04 -->
+<!-- origem: 7f99f62204f0 partes: f64f1fa9ac8a 28df60905360 9b5ed8bfe814 cfdfa782ec35 4fe4a89c6c39 912817ef712a 13062ff65664 c02bf8b6ba04 -->
 # Privacy
 
 ## The short version
@@ -81,7 +81,7 @@ This website does not have a cookie notice because it does not use statistical o
 
 ## For how long
 
-Invoices are kept for ten years, as required by tax law. Orders, whether paid or not, are deleted from the shop's system after ninety days — enough time for a Multibanco reference to be paid late and for us to answer any questions about it. An uploaded photograph is deleted after 7 days if it does not belong to an order, after 30 days for an unpaid order, and after ninety days for a paid order. For an order paid by a consumer, the number, name, email, item names, date and time of payment, and the language are kept for 18 months for withdrawal purposes. A withdrawal made on the website is kept for 3 years from the date of the last declaration of the right to cancel that order. A notification request is deleted when the notification is sent, or after one year. A newsletter subscription remains until you unsubscribe; pending confirmation, it lasts 7 days. Emails are kept as long as they are useful and are then deleted.
+Invoices are kept for ten years, as required by tax law. Orders, whether paid or not, are deleted from the shop's system after ninety days — enough time for a Multibanco reference to be paid late and for us to answer any questions about it. We also keep a record of every sale for accounting purposes for 10 years: the order number, date, pieces, amounts, payment method and country, without names, contacts or addresses. An uploaded photograph is deleted after 7 days if it does not reach an order, after 30 days for an unpaid order, and after ninety days for a paid order. For an order paid by a consumer, the number, name, email, item names, date and time of payment and the language are kept for 18 months for the purpose of withdrawal. A withdrawal made on the website is kept for 3 years from the date of the last declaration of the right to cancel for that order. A notification request is deleted when the notification is sent, or after one year. A newsletter subscription remains until you unsubscribe; pending confirmation, for 7 days. Emails are kept as long as they are useful and are then deleted.
 
 ## What you can ask for
 
