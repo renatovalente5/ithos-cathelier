@@ -136,7 +136,10 @@ de revendedor se entrar, e a escolha do mapa.
 As faturas guardam-se dez anos, porque a lei fiscal o exige. As encomendas,
 pagas ou não, são apagadas do sistema da loja ao fim de noventa dias — o
 suficiente para uma referência Multibanco ser paga com atraso e para
-respondermos a uma pergunta sobre ela. Uma fotografia carregada apaga-se ao fim
+respondermos a uma pergunta sobre ela. Guardamos também, durante 10 anos, um
+registo de cada venda para a contabilidade: o número da encomenda, a data, as
+peças, os valores, a forma de pagamento e o país, sem nome, contactos nem
+morada. Uma fotografia carregada apaga-se ao fim
 de 7 dias se não chegar a uma encomenda, de 30 numa encomenda por pagar, e de
 noventa numa encomenda paga. De uma encomenda paga por um consumidor
 ficam, durante 18 meses, o número, o nome, o email, o nome dos artigos, a data
