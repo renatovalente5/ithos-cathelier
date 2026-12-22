@@ -569,8 +569,10 @@ for (const file of pages) {
     else if (canonical.includes('#')) deaths.push(`${onde}: the canonical carries a fragment (${canonical}), which is normalised away`);
     else if (!canonical.endsWith(nu)) deaths.push(`${onde}: the canonical is ${canonical} but it redirects to ${nu}`);
 
-    // 7. e o script não tem morada nenhuma lá dentro
-    const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? '';
+    // 7. e o script não tem morada nenhuma lá dentro, a não ser a do contador
+    //    de visitas: não é uma página do site, é sempre a raiz do domínio, e
+    //    com o prefixo já não chegava lá
+    const script = (html.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? '').replace("sendBeacon('/visita'", '');
     if (/["'`]\//.test(script)) {
       deaths.push(`${onde}: the inline script carries an address of its own (${script.trim().slice(0, 60)}). `
         + 'A literal inside <script> never gets the BASE_PATH prefix — it must read the link instead');

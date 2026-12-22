@@ -310,7 +310,9 @@ function redirectStub({ to, name }) {
      passagem durante uns milissegundos, e o que aqui vai é servido.
      O og: está cá pela mesma razão que o refresh: quem partilha a morada
      antiga no WhatsApp leva uma pré-visualização (o WhatsApp não segue um
-     meta refresh). Todos estes stubs são moradas da cathelier. */
+     meta refresh). Todos estes stubs são moradas da cathelier.
+     A visita conta-se aqui, antes do salto: a página nova já só veria este site
+     como origem. */
   return `<!doctype html>
 <html lang="${LOCALE[lingua()]}">
 <head>
@@ -337,7 +339,8 @@ ${(() => {
 <body>
 <p>${esc(txt('texto'))}
 <a id="go" href="${esc(to)}">${esc(txt('ir'))}</a>.</p>
-<script>var a=document.getElementById('go');if(a)location.replace(a.href)</script>
+<script>try { if (!navigator.webdriver) navigator.sendBeacon('/visita', JSON.stringify({ c: location.pathname, o: document.referrer ? new URL(document.referrer).hostname : '' })); } catch (e) {}
+var a=document.getElementById('go');if(a)location.replace(a.href)</script>
 </body>
 </html>
 `;

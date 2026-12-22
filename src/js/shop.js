@@ -6,6 +6,9 @@
    after the hash of its own contents — so a basket built against an old
    catalogue is refused rather than silently repriced. */
 
+/* The site's visits: the page and where people came from. No cookies, and nothing kept in the browser. Reloading or going back is not another visit. */
+try { if (!navigator.webdriver) navigator.sendBeacon('/visita', JSON.stringify({ c: location.pathname, o: /^(reload|back_forward)$/.test((performance.getEntriesByType('navigation')[0] || {}).type) ? location.hostname : document.referrer ? new URL(document.referrer).hostname : '' })); } catch (e) { /* counting never breaks the page */ }
+
 /* Filled in by the build. Empty on the real domain, '/ithos-cathelier' when
    the site is served from a GitHub project page. Every URL this file builds
    has to carry it. */

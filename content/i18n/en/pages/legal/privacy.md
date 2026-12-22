@@ -1,4 +1,4 @@
-<!-- origem: 65cbb5aa3de9 partes: f64f1fa9ac8a 28df60905360 9b5ed8bfe814 c3a4fb2ada3b 4fe4a89c6c39 912817ef712a f9faccdc92f0 c02bf8b6ba04 -->
+<!-- origem: b6ddf4ff979a partes: f64f1fa9ac8a 28df60905360 9b5ed8bfe814 4e40da4666ea 4fe4a89c6c39 912817ef712a f9faccdc92f0 c02bf8b6ba04 -->
 # Privacy
 
 ## The short version
@@ -70,6 +70,8 @@ order is deleted after ninety days; after that, the invoice remains, if
 you paid, and what the following paragraph says.
 
 **After payment.** As a consumer, we keep your order number, your name, your email, the names of the items, the date and time of payment, and the language of the order for 18 months, to ensure the website's withdrawal function works throughout the entire period in which you may withdraw, even if the piece takes time to be made and delivered. The basis is the legal obligation to have this function available and the contract between us.
+
+**Visits to the website.** To know how many there are, we count the pages viewed on the website itself, without storing anything in your browser or keeping your IP address: only the page, where the visit came from (for example, Google) and the country. The basis is our legitimate interest.
 
 **If you are a reseller.** Your company name, NIF, registered office, and the email addresses you provided, so that you can log in to view your prices and so that your invoices contain the correct details. The basis is the contract between us. When you log in, your browser saves a signed session for the tab you are using, and on your device, only "keep me logged in" is marked; nothing is saved if you never log in. When you cease to be a reseller, we delete your record; invoices are kept for the period required by tax law.
 

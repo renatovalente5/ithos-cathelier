@@ -82,6 +82,11 @@ hora do pagamento e a língua da encomenda, para a função de retratação do s
 retratar, mesmo que a peça demore a ser feita e a chegar. O fundamento é a
 obrigação legal de ter essa função disponível e o contrato entre nós.
 
+**As visitas ao site.** Para saber quantas são, contamos as páginas vistas no
+próprio site, sem guardar nada no seu browser nem o endereço IP: só a página, de
+onde veio a visita (por exemplo, do Google) e o país. O fundamento é o nosso
+interesse legítimo.
+
 **Se for revendedor.** A firma, o NIF, a sede e os endereços de email que nos
 deu, para poder entrar e ver os seus preços e para as suas faturas terem os
 dados certos. O fundamento é o contrato entre nós. Quando entra, o seu browser
