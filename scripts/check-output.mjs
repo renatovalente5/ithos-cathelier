@@ -971,6 +971,7 @@ if (titulosPorTraduzir.length) {
     }
     const rodape = html.slice(html.indexOf('<footer'));
     if (!ligacao('/legal/guarantee/').test(rodape)) deaths.push(`${onde}: o rodapé não tem a ligação para o aviso da garantia legal`);
+    if (rodape.split('class="assinatura-rd"').length !== 2) deaths.push(`${onde}: o rodapé não acaba na faixa «Desenvolvido por R-Digital»`);
 
     const ficha = onde.match(/\/(?:lamps|pieces)\/([^/]+)\/index\.html$/);
     if (ficha) {

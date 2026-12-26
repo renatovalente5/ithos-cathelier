@@ -1483,7 +1483,7 @@ html.menu-open { overflow: hidden; }
    «a página acaba no rodapé»). The bottom padding used to be 4.75rem to clear
    the round back-to-top button; now the button steps aside when that row
    reaches it (shop.js, back to top) and the padding is the ordinary 2rem. */
-.foot { background: var(--bg-soft, var(--bg)); border-block-start: 1px solid var(--line); padding-block: clamp(2.25rem, 5vw, 3.5rem) 2rem; }
+.foot { background: var(--bg-soft, var(--bg)); border-block-start: 1px solid var(--line); padding-block-start: clamp(2.25rem, 5vw, 3.5rem); }
 /* A MARCA À ESQUERDA E AS PÁGINAS AO LADO (20 out 2026): o logótipo, as três
    maneiras de falar connosco e as redes numa coluna; as três listas de
    páginas noutras três. No telemóvel, a marca por cima e as listas em
@@ -1533,6 +1533,7 @@ html.menu-open { overflow: hidden; }
   display: flex; flex-direction: column; gap: 1rem; }
 .foot__base-end { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
 .foot__end { margin: 0; font-size: 12px; color: var(--muted); }
+.assinatura-rd { margin-block-start: 2rem; font-size: 12px; color: var(--muted); }
 @media (width >= 60rem) {
   .foot__base { flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
 }
@@ -1584,7 +1585,9 @@ html.menu-open { overflow: hidden; }
 }
 .to-top[hidden] { display: none; }
 /* Over the footer's last row (the Livro de Reclamações lives there), it steps aside. */
-.to-top { transition: opacity .25s; }
+.to-top { transition: opacity .25s, translate .25s; }
+/* At the end of the page it moves up, clear of the R-Digital strip. */
+.assinatura-rd-vista .to-top { translate: 0 -48px; }
 .to-top.no-fim { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility 0s .25s; }
 
 /* --- cookies --------------------------------------------------------------- */
@@ -2129,3 +2132,19 @@ html[data-js='yes'] .product__lead[data-lead]:not([data-lead-ready]) { visibilit
 .map__retirar-linha { margin: .5rem 0 0; }
 .map__retirar { min-height: 44px; padding: .25rem 0; border: 0; background: none; font: inherit; font-size: 14px; color: var(--ink-soft, var(--ink)); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .map__retirar:hover { color: var(--accent); }
+
+/* ——— assinatura-r-digital 1.2.0: vem de ~/Websites/_ferramentas/assinatura-r-digital; atualiza-se com o instalar.mjs de lá ——— */
+/* A cor e o tamanho das letras são os do «©» de cada site: dão-se em .assinatura-rd, na folha dele. O fundo é um véu por cima da cor do rodapé. */
+.assinatura-rd { display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); text-transform: none; white-space: nowrap; background: rgb(0 0 0 / .05); background: color-mix(in srgb, currentColor 9%, transparent); }
+.assinatura-rd--escuro { background: rgb(0 0 0 / .22); }
+.assinatura-rd--preto { background: rgb(255 255 255 / .08); }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao { display: inline-flex; align-items: baseline; column-gap: .5em; min-height: 48px; margin: 0; padding: 0 16px; color: inherit; font: inherit; line-height: 1.4; letter-spacing: inherit; text-decoration: none; }
+.assinatura-rd.assinatura-rd .assinatura-rd__logotipo { flex: none; width: 76.4px; height: 16px; margin: 15px 0 0; overflow: visible; color: inherit; }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao:focus-visible { outline-offset: -6px; }
+/* só no iPhone, posta pelo assinatura.js: a cor da faixa segue por trás da barra do Safari */
+.assinatura-rd { isolation: isolate; }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao { position: relative; z-index: 1; } /* as letras ficam por cima da tira */
+.assinatura-rd__tira { position: fixed; right: 0; bottom: 0; left: 0; height: 8px; visibility: hidden; pointer-events: none; }
+@media print { .assinatura-rd__tira { display: none; } }
+@media (hover: hover) { .assinatura-rd .assinatura-rd__ligacao:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; } }
+/* ——— fim da assinatura-r-digital ——— */

@@ -4,6 +4,7 @@ import { icon } from './icons.mjs';
 import { prazos } from './prazos.mjs';
 import { livroLigacao } from './legal.mjs';
 import { t, lingua, LINGUAS, LOCALE, OG_LOCALE, NOMES, morada, linguaDaRaiz, prefixoDe } from './i18n.mjs';
+import { assinatura } from '../assinatura-r-digital.mjs';
 
 /* ===========================================================================
    The page shell: <head>, the header, the drawer, the footer.
@@ -715,5 +716,6 @@ function footer({ brand, identity, shop }) {
       <p class="foot__end">© ${new Date().getFullYear()} ${esc(i.tradingName)}</p>
     </div>
   </div>
+  ${/* Quem fez o site (a peça é a mesma em todos os sites da R-Digital); com o aviso de que abre noutro separador, como as outras ligações para fora. */ ''}${assinatura({ lingua: lingua() }).replace('</a>', `${noutroSeparador()}</a>`)}
 </footer>`;
 }
