@@ -935,7 +935,7 @@ if (titulosPorTraduzir.length) {
     if (en && /abre numa nova janela|abre noutro separador/.test(html)) deaths.push(`${onde}: português no meio da página inglesa («abre numa nova janela»)`);
     const slug = (/\/cathelier\/pieces\/([^/]+)\/index\.html$/.exec(onde) ?? [])[1];
     if (slug) {
-      if (!/product__lead--texto">[^<]*(?:depois de aprovar o desenho|after you approve the drawing)/.test(html)) deaths.push(`${onde}: o prazo não diz que conta da aprovação do desenho`);
+      if (!/product__lead--texto">[^<]*(?:depois de aprovar o desenho|after you approve the design)/.test(html)) deaths.push(`${onde}: o prazo não diz que conta da aprovação do desenho`);
       const avisos = ((/<details class="product__safety">([\s\S]*?)<\/details>/.exec(html) ?? [])[1]?.match(/<li>/g) ?? []).length;
       if (deNatal.has(slug) && avisos <= gerais) deaths.push(`${onde}: peça de Natal sem o aviso dos enfeites (src/lib/avisos.mjs)`);
     }
