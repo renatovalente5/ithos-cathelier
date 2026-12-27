@@ -11,6 +11,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { shapeOf } from '../src/lib/photo.mjs';
+import { esc as escHtml } from '../src/lib/html.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'public');
@@ -917,12 +918,11 @@ if (titulosPorTraduzir.length) {
    · uma ficha da cathelier diz que os dias contam da aprovação do desenho,
      como as perguntas e as condições; e uma peça de Natal traz sempre um
      aviso seu, por cima dos de todas;
-   · as páginas inglesas não trazem o português da biblioteca no rodapé, e os
-     candeeiros não prometem mais em inglês do que em português («protected
-     night», «safe night's sleep»);
-   · a privacidade diz onde se levanta a encomenda e quem mantém o site. */
+   · as páginas inglesas não trazem o português da biblioteca no rodapé;
+   · a privacidade diz onde se levanta a encomenda e quem mantém o site.
+   Só frases do código: o que se escreve no painel não pára aqui a publicação. */
 {
-  const gerais = JSON.parse(readFileSync(join(ROOT, 'content/settings/shop.json'), 'utf8')).safetyCathelier?.length ?? 0;
+  const gerais = (JSON.parse(readFileSync(join(ROOT, 'content/settings/shop.json'), 'utf8')).safetyCathelier ?? []).filter((w) => String(w ?? '').trim()).length;
   const levantar = JSON.parse(readFileSync(join(ROOT, 'content/settings/shipping.json'), 'utf8')).pickup;
   const PASTA = join(ROOT, 'content/cathelier');
   const deNatal = new Set(readdirSync(PASTA).filter((x) => x.endsWith('.json') && !x.startsWith('_'))
@@ -933,7 +933,6 @@ if (titulosPorTraduzir.length) {
     const onde = f.slice(OUT.length);
     const en = /<html lang="en/.test(html);
     if (en && /abre numa nova janela|abre noutro separador/.test(html)) deaths.push(`${onde}: português no meio da página inglesa («abre numa nova janela»)`);
-    if (en && /protected night|safe night['’]s sleep/i.test(html)) deaths.push(`${onde}: o inglês promete uma noite segura, e o português não (escreva «a night that feels safe to little ones»)`);
     const slug = (/\/cathelier\/pieces\/([^/]+)\/index\.html$/.exec(onde) ?? [])[1];
     if (slug) {
       if (!/product__lead--texto">[^<]*(?:depois de aprovar o desenho|after you approve the drawing)/.test(html)) deaths.push(`${onde}: o prazo não diz que conta da aprovação do desenho`);
@@ -941,7 +940,8 @@ if (titulosPorTraduzir.length) {
       if (deNatal.has(slug) && avisos <= gerais) deaths.push(`${onde}: peça de Natal sem o aviso dos enfeites (src/lib/avisos.mjs)`);
     }
     if (/\/legal\/privacy\/index\.html$/.test(onde)) {
-      if (levantar?.active && !html.includes(levantar.name)) deaths.push(`${onde}: não diz que «${levantar.name}» fica a saber o nome de quem lá levanta (RGPD, art. 13.º)`);
+      const local = String(levantar?.name ?? '').replace(/\s+/g, ' ').trim(); // como o pages.mjs o escreve (PICKUP_NAME)
+      if (levantar?.active && !/[*_`[\]\\]/.test(local) && !html.includes(escHtml(local))) deaths.push(`${onde}: não diz que «${levantar.name}» fica a saber o nome de quem lá levanta (RGPD, art. 13.º)`);
       if (!/<strong>R-Digital<\/strong>/.test(html)) deaths.push(`${onde}: não diz quem mantém o site (RGPD, art. 13.º)`);
     }
   }
