@@ -15,6 +15,7 @@ import { janelaDoAviso, comSino } from './avisar.mjs';
 import { brandPath } from './shell.mjs';
 import { videosDe, enderecoDoVideo, capaDoVideo, videoDoCartao } from './videos.mjs';
 import { escaloes } from './quantidades.mjs';
+import { avisosProprios } from './avisos.mjs';
 import { pelaLista } from './ordem.mjs';
 import { fotosDaDona, enquadramentoDaDona } from './oficina.mjs';
 
@@ -509,7 +510,7 @@ export function piece({ p, all: everything, shop, occasions, identity }) {
         candeeiro em stock, dos mesmos números; nas férias muda-se no painel o
         «Em stock» de shop.json, que vale para as duas lojas. Sem `data-lead`:
         não há stock a perguntar ao Worker. */ ''}
-    <p class="product__lead product__lead--texto">${esc(prazos(shop.lead).stock)}${identity?.whatsapp ? ` <a href="https://wa.me/${esc(identity.whatsapp)}" ${fora}>${esc(prazos(shop.lead).dataCerta)}${noutroSeparador()}</a>` : ''}</p>
+    <p class="product__lead product__lead--texto">${esc(prazos(shop.lead).stockDesenho)}${identity?.whatsapp ? ` <a href="https://wa.me/${esc(identity.whatsapp)}" ${fora}>${esc(prazos(shop.lead).dataCerta)}${noutroSeparador()}</a>` : ''}</p>
 
     <form class="product__form" data-product-form data-product-id="${esc(p.slug)}">
       ${camposDaPeca(p)}
@@ -554,7 +555,7 @@ export function piece({ p, all: everything, shop, occasions, identity }) {
         expandem». Até aí, uma peça com um risco próprio abria-os sozinha.
         E NO FIM, A PÁGINA DE CUIDADOS DA CATHELIER: como limpar e guardar a
         peça, e os avisos de todas as outras -- os mesmos dados, noutro sítio. */ ''}${(() => {
-      const proprios = (p.gpsr?.warnings ?? []).filter((w) => String(w).trim());
+      const proprios = avisosProprios(p);
       const todos = [...proprios, ...(shop.safetyCathelier ?? []).filter((w) => String(w).trim())];
       return `<details class="product__safety">
       <summary>${esc(t('cathelier.ficha.cuidados'))}</summary>

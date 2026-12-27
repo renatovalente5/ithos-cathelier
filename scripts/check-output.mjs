@@ -913,6 +913,40 @@ if (titulosPorTraduzir.length) {
   for (const [host, onde] of semNovo) deaths.push(`${onde}: uma ligação para ${host} não abre noutro separador (target="_blank" rel="noopener" e o aviso «abre noutro separador»; html.mjs: fora e noutroSeparador)`);
 }
 
+/* --- as frases que só nós escrevemos (auditoria de 22 dez 2026) -------------
+   · uma ficha da cathelier diz que os dias contam da aprovação do desenho,
+     como as perguntas e as condições; e uma peça de Natal traz sempre um
+     aviso seu, por cima dos de todas;
+   · as páginas inglesas não trazem o português da biblioteca no rodapé, e os
+     candeeiros não prometem mais em inglês do que em português («protected
+     night», «safe night's sleep»);
+   · a privacidade diz onde se levanta a encomenda e quem mantém o site. */
+{
+  const gerais = JSON.parse(readFileSync(join(ROOT, 'content/settings/shop.json'), 'utf8')).safetyCathelier?.length ?? 0;
+  const levantar = JSON.parse(readFileSync(join(ROOT, 'content/settings/shipping.json'), 'utf8')).pickup;
+  const PASTA = join(ROOT, 'content/cathelier');
+  const deNatal = new Set(readdirSync(PASTA).filter((x) => x.endsWith('.json') && !x.startsWith('_'))
+    .filter((x) => JSON.parse(readFileSync(join(PASTA, x), 'utf8')).occasion === 'christmas').map((x) => x.replace(/\.json$/, '')));
+  for (const f of pages) {
+    const html = readFileSync(f, 'utf8');
+    if (/<meta name="generator" content="redirect-stub">/.test(html)) continue;
+    const onde = f.slice(OUT.length);
+    const en = /<html lang="en/.test(html);
+    if (en && /abre numa nova janela|abre noutro separador/.test(html)) deaths.push(`${onde}: português no meio da página inglesa («abre numa nova janela»)`);
+    if (en && /protected night|safe night['’]s sleep/i.test(html)) deaths.push(`${onde}: o inglês promete uma noite segura, e o português não (escreva «a night that feels safe to little ones»)`);
+    const slug = (/\/cathelier\/pieces\/([^/]+)\/index\.html$/.exec(onde) ?? [])[1];
+    if (slug) {
+      if (!/product__lead--texto">[^<]*(?:depois de aprovar o desenho|after you approve the drawing)/.test(html)) deaths.push(`${onde}: o prazo não diz que conta da aprovação do desenho`);
+      const avisos = ((/<details class="product__safety">([\s\S]*?)<\/details>/.exec(html) ?? [])[1]?.match(/<li>/g) ?? []).length;
+      if (deNatal.has(slug) && avisos <= gerais) deaths.push(`${onde}: peça de Natal sem o aviso dos enfeites (src/lib/avisos.mjs)`);
+    }
+    if (/\/legal\/privacy\/index\.html$/.test(onde)) {
+      if (levantar?.active && !html.includes(levantar.name)) deaths.push(`${onde}: não diz que «${levantar.name}» fica a saber o nome de quem lá levanta (RGPD, art. 13.º)`);
+      if (!/<strong>R-Digital<\/strong>/.test(html)) deaths.push(`${onde}: não diz quem mantém o site (RGPD, art. 13.º)`);
+    }
+  }
+}
+
 /* --- o que a lei manda estar À VISTA, página a página ----------------------
    Promessas das páginas legais que só valem se o código as cumprir em todo o
    lado -- e que desaparecem sem erro nenhum no dia em que alguém mexe num

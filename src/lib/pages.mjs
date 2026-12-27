@@ -1,6 +1,7 @@
 import { esc, money, safeHref, paraFora, fora, noutroSeparador } from './html.mjs';
 import { icon } from './icons.mjs';
 import { prazos, ateSemanas } from './prazos.mjs';
+import { avisosProprios } from './avisos.mjs';
 import { t, tn, lingua } from './i18n.mjs';
 import * as legal from './legal.mjs';
 import { campanhasDe, emCondicoes, tipoDe, daLoja } from './campanhas.mjs';
@@ -67,7 +68,7 @@ const numaLinha = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
    língua junta-o o gerador, como a todas as ligações internas. */
 function avisosPorPeca(pieces) {
   const com = pieces
-    .map((p) => ({ p, avisos: (p.gpsr?.warnings ?? []).map(numaLinha).filter(Boolean) }))
+    .map((p) => ({ p, avisos: avisosProprios(p) }))
     .filter((x) => x.avisos.length);
   if (!com.length) return `_${t('paginas.avisosPorPeca.nenhum')}_`;
   /* Um parêntese recto no nome fechava a ligação do Markdown a meio. */
@@ -130,6 +131,8 @@ export function markers({ identity, shop, shipping, pieces = [] }) {
     ADR_NAME: i.adr.name, ADR_SITE: i.adr.site, ADR_EMAIL: i.adr.email,
     ADR_PHONE: i.adr.phone, ADR_ADDRESS: i.adr.address,
     CARRIER: shipping.carrier,
+    /* Onde se levanta a encomenda (a privacidade diz quem fica a saber o nome). */
+    PICKUP_NAME: numaLinha(shipping.pickup?.name) || t('paginas.levantamento.local'),
     /* O NOME DE QUEM RECEBE O PAGAMENTO VIVE NUM SÍTIO SÓ.
        Estava escrito à mão nos termos e na privacidade, e no dia em que a loja
        trocou de processador as duas páginas passaram a mentir -- publicadas,
@@ -739,6 +742,7 @@ export function basket({ shipping, shop }) {
              números da ficha e dos emails (src/lib/prazos.mjs). -->
         <p class="basket__lead" data-basket-lead hidden
            data-lead-stock="${esc(prazos(shop.lead).stock)}"
+           data-lead-stock-desenho="${esc(prazos(shop.lead).stockDesenho)}"
            data-lead-order="${esc(prazos(shop.lead).encomenda)}"
            data-lead-few="${esc(t('paginas.cesto.stockInsuficiente'))}"
            data-lead-together="${esc(prazos(shop.lead).junto)}"

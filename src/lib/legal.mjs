@@ -114,27 +114,25 @@ export const ralTextoDoSite = () => ralTexto({ ambito: 'nacional', textos: texto
    · «carrinho» → «cesto»: é a palavra do site inteiro;
    · «Encomendar com obrigação de pagar» → o botão desta loja («Encomendar e
      pagar», que cumpre o art. 5.º n.º 4 do DL 24/2014 e é o que o cesto tem);
-   · «o preço total com IVA» → «o preço total»: a loja não cobra IVA (art. 53.º
-     do CIVA) e diz-o ao lado dos preços;
-   · o passo 4 inteiro: aqui o aviso de recepção e a confirmação não são sempre
+   · «o preço total com impostos» → «o preço total»: a loja não cobra IVA
+     (art. 53.º do CIVA) e diz-o ao lado dos preços;
+   · o passo 4 inteiro (`confirmacaoTexto`): aqui o aviso de recepção e a confirmação não são sempre
      dois emails -- no MB WAY e no cartão a confirmação segue assim que o
      pagamento entra, no Multibanco segue primeiro o aviso com a referência.
    Os meios de pagamento e o nome do botão ficam como variáveis. */
-const PASSO4_BIBLIOTECA = /^Recebe logo um aviso de receção por email/;
 const PASSO4_SITE = 'Recebe logo um email: o aviso de receção da encomenda ou, assim que o pagamento é confirmado, a confirmação da encomenda com as condições inteiras em anexo (PDF) — sempre antes da entrega.';
 
 function passosPt() {
   const html = COMO_SE_FAZ_A_ENCOMENDA({
     canal: 'site', pagamentos: ['{pagamentos}'], linguas: ['português', 'inglês'],
-    urlTermos: '/legal/terms/', arquivo: '90 dias (a fatura, 10 anos)',
+    urlTermos: '/legal/terms/', arquivo: '90 dias (a fatura, 10 anos)', confirmacaoTexto: PASSO4_SITE,
   });
   const passos = [...html.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
   if (passos.length !== 6) throw new Error(`legal-comum v${VERSAO}: COMO_SE_FAZ_A_ENCOMENDA já não tem 6 passos — rever src/lib/legal.mjs`);
-  if (!PASSO4_BIBLIOTECA.test(passos[3])) throw new Error(`legal-comum v${VERSAO}: o passo 4 de COMO_SE_FAZ_A_ENCOMENDA mudou — rever a adaptação em src/lib/legal.mjs`);
-  return passos.map((p, i) => (i === 3 ? PASSO4_SITE : p
+  return passos.map((p) => p
     .replaceAll('carrinho', 'cesto')
     .replaceAll(`«${BOTAO_ENCOMENDA}»`, '«{botao}»')
-    .replaceAll('o preço total com IVA', 'o preço total')));
+    .replaceAll('o preço total com impostos', 'o preço total'));
 }
 
 function passos({ shop }) {

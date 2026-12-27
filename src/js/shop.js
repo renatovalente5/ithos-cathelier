@@ -2099,7 +2099,8 @@ async function basketPage() {
     if (minha !== vez || !prazoCaixa) return;
     prazoNoCesto = deStock ? 'stock' : 'encomenda';
     const d = prazoCaixa.dataset;
-    prazoCaixa.textContent = deStock ? d.leadStock
+    /* Com uma peça da cathelier, os dias contam da aprovação do desenho. */
+    prazoCaixa.textContent = deStock ? (priced.some(({ p }) => sempreEmStock(p)) && d.leadStockDesenho || d.leadStock)
       : [d.leadOrder, pouco ? d.leadFew : '', priced.length > 1 ? d.leadTogether : ''].filter(Boolean).join(' ');
     prazoCaixa.hidden = false;
     /* O mesmo prazo no resumo de cima do botão (ver paint()). */

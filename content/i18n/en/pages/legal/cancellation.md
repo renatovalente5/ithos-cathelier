@@ -8,7 +8,7 @@ If you are buying as a consumer, you may withdraw from the purchase within a per
 **Article 10 of Decree-Law no. 24/2014**. The period begins from the day the last item reaches you.
 
 To withdraw, please inform us clearly. You can do so here on the website: click on
-[Withdraw from purchase here](/legal/withdraw/) — this link is also in the footer
+[Withdraw from contract here](/legal/withdraw/) — this link is also in the footer
 of all pages — and you will receive an acknowledgement of receipt by email. Alternatively, write to
 [{{EMAIL}}](mailto:{{EMAIL}}): an email will be received. There is a [form you can
 use]({{FORM_URL}}) if you prefer, but it is not mandatory.

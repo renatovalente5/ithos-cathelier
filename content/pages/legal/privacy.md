@@ -102,6 +102,8 @@ durante o tempo que a lei fiscal exige.
   WAY, o seu número de telefone também lhes chega, porque é assim que o pedido
   chega ao seu telemóvel.
 - **{{CARRIER}}**, para entregar a encomenda: o seu nome, morada e telefone.
+- **{{PICKUP_NAME}}**, só se escolher levantar lá a encomenda: o seu nome, para
+  lha entregarem.
 - **Resend**, se se inscrever nas novidades: é lá que fica a lista para onde as
   enviamos (o seu email e a língua). Os servidores deles para este domínio estão
   na Irlanda.
@@ -120,6 +122,8 @@ durante o tempo que a lei fiscal exige.
 - **WhatsApp (Meta)**, se nos escrever por lá; e o Instagram e o Facebook, se
   nos seguir ou nos escrever nessas redes.
 - O nosso contabilista, e a Autoridade Tributária, para as faturas.
+- **R-Digital**, que fez e mantém o site e o painel da loja: só o que for preciso
+  para os manter a funcionar.
 
 Os serviços que recebem mesmo os seus dados, para quê, onde estão e com que
 base saem da União Europeia quando saem:

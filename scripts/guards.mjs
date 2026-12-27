@@ -14,6 +14,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { avisosProprios } from '../src/lib/avisos.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CONTENT = join(ROOT, 'content');
@@ -1123,7 +1124,7 @@ if (existsSync(join(CONTENT, 'cathelier/_occasions.json'))) {
     const p = JSON.parse(readFileSync(join(CONTENT, 'cathelier', f), 'utf8'));
     if (!p.published) continue;
     const texto = `${p.name} ${p.summary ?? ''} ${p.text ?? ''}`;
-    const proprios = (p.gpsr?.warnings ?? []).filter((w) => String(w).trim());
+    const proprios = avisosProprios(p);
     for (const [re, nome] of RISCOS) {
       if (re.test(texto) && !proprios.length) warnings.push(`cathelier/${f}: fala de ${nome} e não tem aviso de segurança próprio (gpsr.warnings)`);
     }
@@ -1595,7 +1596,7 @@ for (const [o, n] of esgotados) {
       const r = verificarProduto({
         nome: p.name, preco: p.price, fabricante,
         referencia: p.gpsr?.type,
-        avisos: [...(p.gpsr?.warnings ?? []), ...(marca === 'ithos' ? shopLegal.safetyIthos ?? [] : shopLegal.safetyCathelier ?? [])],
+        avisos: [...avisosProprios(p), ...(marca === 'ithos' ? shopLegal.safetyIthos ?? [] : shopLegal.safetyCathelier ?? [])],
         /* O aviso da retoma diz-se no cesto, com um candeeiro lá dentro, e nas condições (desde 8 nov 2026 já não na ficha). */
         retoma: marca === 'ithos',
       }, { categoria: marca === 'ithos' ? 'eee' : 'geral', modo: 'avisar' });

@@ -28,6 +28,10 @@
     "t": "In stock — leaves the workshop in {dias}.",
     "h": "f42bb0e162d0"
   },
+  "stockDesenho": {
+    "t": "In stock — leaves the workshop {dias} after you approve the drawing.",
+    "h": "dfd8c5fbeddc"
+  },
   "semStock": {
     "t": "Out of stock — we make yours, with you in {semanas}.",
     "h": "57f5b5d8da89"

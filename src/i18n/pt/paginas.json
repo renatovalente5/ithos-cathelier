@@ -226,6 +226,7 @@
   "comoEncomendar.4": "Recebe logo um email: o aviso de receção da encomenda ou, assim que o pagamento é confirmado, a confirmação da encomenda com as condições inteiras em anexo (PDF) — sempre antes da entrega.",
   "comoEncomendar.5": "O contrato é feito em português ou inglês. Guardamos a encomenda e a confirmação durante 90 dias (a fatura, 10 anos) e pode pedir-nos uma cópia a qualquer momento.",
   "comoEncomendar.6": "As condições gerais podem ser guardadas e impressas: <a href=\"/legal/terms/\">condições gerais</a>.",
+  "levantamento.local": "O ponto de levantamento",
   "destinatarios.quem": "Quem",
   "destinatarios.paraQue": "Para quê",
   "destinatarios.onde": "Onde",

@@ -42,6 +42,9 @@ export function prazos(lead) {
   const max = ateSemanas(lead);
   return {
     stock: t('prazos.stock', { dias: dias(lead) }),
+    /* As peças da cathelier: os dias contam da aprovação do desenho, como as
+       perguntas e as condições já diziam (faltava na ficha e no cesto). */
+    stockDesenho: t('prazos.stockDesenho', { dias: dias(lead) }),
     semStock: t('prazos.semStock', { semanas: w }),
     encomenda: t('prazos.encomenda', { max }),
     dataCerta: t('prazos.dataCerta'),

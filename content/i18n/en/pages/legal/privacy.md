@@ -1,4 +1,4 @@
-<!-- origem: b6ddf4ff979a partes: f64f1fa9ac8a 28df60905360 9b5ed8bfe814 4e40da4666ea 4fe4a89c6c39 912817ef712a f9faccdc92f0 c02bf8b6ba04 -->
+<!-- origem: 77209b188aef partes: f64f1fa9ac8a 28df60905360 9b5ed8bfe814 4e40da4666ea 878fdfdae416 912817ef712a f9faccdc92f0 c02bf8b6ba04 -->
 # Privacy
 
 ## The short version
@@ -73,7 +73,7 @@ you paid, and what the following paragraph says.
 
 **Visits to the website.** To know how many there are, we count the pages viewed on the website itself, without storing anything in your browser or keeping your IP address: only the page, where the visit came from (for example, Google) and the country. The basis is our legitimate interest.
 
-**If you are a reseller.** Your company name, NIF, registered office, and the email addresses you provided, so that you can log in to view your prices and so that your invoices contain the correct details. The basis is the contract between us. When you log in, your browser saves a signed session for the tab you are using, and on your device, only "keep me logged in" is marked; nothing is saved if you never log in. When you cease to be a reseller, we delete your record; invoices are kept for the period required by tax law.
+**If you are a reseller.** Your company name, NIF, registered office, and the email addresses you provided, so that you can log in to view your prices and so that your invoices contain the correct details. The basis is the contract between us. When you log in, your browser saves a signed session for the tab you are using, and it stays on your device only if you tick "keep me logged in"; nothing is saved if you never log in. When you cease to be a reseller, we delete your record; invoices are kept for the period required by tax law.
 
 ## Who else sees them
 
@@ -82,6 +82,8 @@ you paid, and what the following paragraph says.
   WAY, your phone number is also shared with them, as that is how the order
   reaches your mobile.
 - **{{CARRIER}}**, to deliver the order: your name, address and telephone number.
+- **{{PICKUP_NAME}}**, only if you choose to collect your order there: your name, so
+  that they can hand it to you.
 - **Resend**, if you subscribe to our newsletter: this is where the list we send
   it to is kept (your email and language). Their servers for this domain are
   located in Ireland.
@@ -91,13 +93,14 @@ you paid, and what the following paragraph says.
   retraction purposes, the retractions made on the website, notification requests, newsletter
   subscriptions and our resellers' records. It is also through them that the shop's emails are sent, including what
   each one contains (in the confirmation: your name, what you ordered and the delivery address), and it is what
-  serves
-  these pages to your browser, which is why you see the order, including your IP address.
+  serves these pages to your browser, which is why it sees the request, including your IP address.
 - **Microsoft (Outlook)**, where our mailbox is located: we receive the sheet for each order there
   (including the photo, if you uploaded one) and the emails you write to us.
 - **WhatsApp (Meta)**, if you write to us there; and Instagram and Facebook, if
   you follow us or write to us on those networks.
 - Our accountant, and the Tax Authority, for invoicing purposes.
+- **R-Digital**, who built and maintain the website and the shop's admin panel: only
+  what is needed to keep them running.
 
 The services that actually receive your data, for what purpose, where they are located, and on what
 basis they leave the European Union when they do:
