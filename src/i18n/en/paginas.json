@@ -964,8 +964,8 @@
     "h": "b062e436e424"
   },
   "destinatarios.f.resend": {
-    "t": "the news list, if you subscribe (your email and language)",
-    "h": "4628ae70a960"
+    "t": "the news list, if you subscribe (your email and language), and sending the vouchers for your next purchase (your name, your email and the voucher code)",
+    "h": "29f4f167978d"
   },
   "destinatarios.f.ifthenpay": {
     "t": "Multibanco references and MB WAY requests; payments by card, Google Pay and Apple Pay (your name, your email and the amount; for MB WAY, your mobile number)",

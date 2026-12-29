@@ -1,4 +1,4 @@
-<!-- origem: 77209b188aef partes: f64f1fa9ac8a 28df60905360 9b5ed8bfe814 4e40da4666ea 878fdfdae416 912817ef712a f9faccdc92f0 c02bf8b6ba04 -->
+<!-- origem: 40c91c9fadc5 partes: f64f1fa9ac8a 28df60905360 9b5ed8bfe814 cd385945da13 b4d657cd9c5d 912817ef712a f9faccdc92f0 c02bf8b6ba04 -->
 # Privacy
 
 ## The short version
@@ -61,6 +61,11 @@ consent, which you can withdraw whenever you want, via the link at the end of ea
 email or by writing to us. If you do not confirm, the request is deleted after 7 days;
 when you unsubscribe, your subscription is deleted.
 
+**The voucher for your next purchase.** After an order placed on the website,
+we may email you a discount voucher for your next one. The basis is our
+legitimate interest, and you can refuse it when you order or with the link in
+each email.
+
 **Your basket.** While you are choosing, it lives in your own browser and we
 never see it. It reaches us at the moment you click **Order and pay**:
 we keep the order — your name, address, phone number, tax ID, and what
@@ -84,9 +89,11 @@ you paid, and what the following paragraph says.
 - **{{CARRIER}}**, to deliver the order: your name, address and telephone number.
 - **{{PICKUP_NAME}}**, only if you choose to collect your order there: your name, so
   that they can hand it to you.
-- **Resend**, if you subscribe to our newsletter: this is where the list we send
-  it to is kept (your email and language). Their servers for this domain are
-  located in Ireland.
+- **Resend**, if you subscribe to our newsletter, and for the vouchers for your
+  next purchase: this is where the list we send the newsletter to is kept (your
+  email and language), and the voucher emails are sent through them (your name,
+  your email and the code). Their servers for this domain are located in
+  Ireland.
 - **Cloudflare**, which processes the payment and stores the order from the moment you click
   **Order and pay** until it is deleted, the photos you upload to pieces with photography,
   what is kept for
@@ -107,8 +114,7 @@ basis they leave the European Union when they do:
 
 {{DESTINATARIOS}}
 
-Your data is not sold, and we only send you advertising if you subscribe
-to our newsletter.
+Your data is not sold.
 
 ## Cookies and the map
 

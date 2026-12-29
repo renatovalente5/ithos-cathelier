@@ -68,6 +68,11 @@ seu consentimento, que pode retirar quando quiser, pela ligação no fim de cada
 email ou escrevendo-nos. Se não confirmar, o pedido é apagado ao fim de 7 dias;
 quando sai, a sua inscrição é apagada.
 
+**O vale para a próxima compra.** Depois de uma encomenda feita no site,
+podemos enviar-lhe por email um vale de desconto para a próxima. O fundamento é
+o nosso interesse legítimo, e pode recusá-lo quando encomenda ou na ligação de
+cada email.
+
 **O seu cesto.** Enquanto está a escolher, vive no seu próprio browser e nós
 nunca o vemos. Chega-nos no momento em que carrega em **Encomendar e pagar**:
 guardamos a encomenda — o seu nome, morada, telefone, contribuinte e o que
@@ -104,9 +109,10 @@ durante o tempo que a lei fiscal exige.
 - **{{CARRIER}}**, para entregar a encomenda: o seu nome, morada e telefone.
 - **{{PICKUP_NAME}}**, só se escolher levantar lá a encomenda: o seu nome, para
   lha entregarem.
-- **Resend**, se se inscrever nas novidades: é lá que fica a lista para onde as
-  enviamos (o seu email e a língua). Os servidores deles para este domínio estão
-  na Irlanda.
+- **Resend**, se se inscrever nas novidades, e para os vales para a próxima
+  compra: é lá que fica a lista para onde enviamos as novidades (o seu email e a
+  língua), e é por eles que saem os emails dos vales (o seu nome, o email e o
+  código). Os servidores deles para este domínio estão na Irlanda.
 - **Cloudflare**, que corre o pagamento e guarda a encomenda desde o momento em
   que carrega em **Encomendar e pagar** até ser apagada, as fotografias que
   carrega nas peças com fotografia, o que fica dela para a
@@ -130,8 +136,7 @@ base saem da União Europeia quando saem:
 
 {{DESTINATARIOS}}
 
-Os seus dados não são vendidos, e só lhe enviamos publicidade se se inscrever
-nas novidades.
+Os seus dados não são vendidos.
 
 ## Cookies e o mapa
 
