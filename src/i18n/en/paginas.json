@@ -1032,5 +1032,6 @@
   "entrega.origem.outro": {
     "t": "Another way",
     "h": "bb5bb4218d91"
-  }
+  },
+  "entrega.semVales": "I don't want to receive discount vouchers by email"
 }

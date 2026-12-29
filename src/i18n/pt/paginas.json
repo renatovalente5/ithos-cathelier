@@ -256,5 +256,6 @@
   "entrega.origem.facebook": "O Facebook",
   "entrega.origem.google": "O Google",
   "entrega.origem.recomendacao": "Um amigo ou familiar",
-  "entrega.origem.outro": "Outra forma"
+  "entrega.origem.outro": "Outra forma",
+  "entrega.semVales": "Não quero receber vales de desconto por email"
 }

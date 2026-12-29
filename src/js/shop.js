@@ -1154,6 +1154,9 @@ function checkout() {
           metodo: metodo(),
           /* Como nos conheceu (opcional): só o id da resposta. */
           origem: form?.elements?.origem?.value || undefined,
+          /* «Não quero receber vales de desconto por email» (src/vales.js no
+             Worker): vai sempre, sim ou não. */
+          semVales: Boolean(form?.elements?.semVales?.checked),
           /* A língua da página: o Worker devolve o comprador à página de
              pagamento nesta língua, e a ifthenpay fala-lhe nela. */
           lingua: LINGUA || undefined,

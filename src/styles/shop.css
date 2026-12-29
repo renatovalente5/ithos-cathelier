@@ -1216,6 +1216,10 @@ html:has(.rapido[open]) { overflow: hidden; }
   .checkout__grid .field--wide { grid-column: 1 / -1; }
 }
 .checkout .field > span { display: block; margin-block-end: .4rem; }
+/* A recusa dos vales: a linha toda, a caixa à esquerda do texto, e o texto
+   inteiro a carregar nela. */
+.checkout__vales { grid-column: 1 / -1; display: flex; gap: .6rem; align-items: flex-start; font-size: .9rem; line-height: 1.45; cursor: pointer; }
+.checkout__vales input { flex: none; inline-size: 1.1rem; block-size: 1.1rem; margin: .15rem 0 0; accent-color: var(--accent); }
 
 .choices { display: grid; gap: .5rem; }
 .choice { display: flex; align-items: flex-start; gap: .65rem; padding: .7rem .85rem; border: 1px solid var(--line); cursor: pointer; font-size: 13px; }

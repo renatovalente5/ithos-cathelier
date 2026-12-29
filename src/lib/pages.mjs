@@ -790,6 +790,12 @@ export function basket({ shipping, shop }) {
             <option value="recomendacao">${esc(t('paginas.entrega.origem.recomendacao'))}</option>
             <option value="outro">${esc(t('paginas.entrega.origem.outro'))}</option>
           </select></span></label>
+        <!-- O VALE PARA A PRÓXIMA COMPRA (29 dez 2026): vinte dias depois de a
+             encomenda sair, um vale de desconto por email. A lei deixa
+             enviá-lo a quem já comprou, desde que possa recusar já aqui e em
+             cada email (Lei 41/2004, art. 13.º-A, n.º 3). O Worker guarda a
+             resposta com a encomenda. -->
+        <label class="checkout__vales"><input type="checkbox" name="semVales"><span>${esc(t('paginas.entrega.semVales'))}</span></label>
       </div>
       <!-- A ESCOLHA DO MÉTODO PASSOU A SER AQUI.
            Era feita numa página da ifthenpay, depois de sair daqui. Agora o
