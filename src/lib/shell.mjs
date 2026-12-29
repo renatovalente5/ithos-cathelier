@@ -248,7 +248,9 @@ ${/* AS LÍNGUAS NO GOOGLE (o Renato, 22 out 2026: «em português para quem
 <meta name="twitter:image" content="${esc(cartao.url)}">
 <meta name="twitter:image:alt" content="${esc(cartao.alt)}">
 
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico?v=${asset.icone}" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v=${asset.icone}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=${asset.icone}">
 <link rel="preload" as="font" type="font/woff2" crossorigin
       href="/assets/fonts/montserrat-latin.woff2">
 <link rel="stylesheet" href="/assets/${asset.css || 'styles.css'}">

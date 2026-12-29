@@ -360,7 +360,7 @@ var a=document.getElementById('go');if(a)location.replace(a.href)</script>
  * one. A hashed name makes a deploy impossible to miss and lets these be
  * cached for a year instead of ten minutes. */
 const digest = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
-const ASSET = { css: '', js: '', textos: {} };
+const ASSET = { css: '', js: '', textos: {}, icone: '' };
 
 /* --- os cartões de partilha (og:image) ---------------------------------------
    Desenhados por scripts/share.py: os três das marcas em assets/brand/ (que
@@ -414,6 +414,9 @@ function assets() {
 
   cpSync(join(HERE, 'fonts'), join(OUT, 'assets', 'fonts'), { recursive: true });
   cpSync(join(ROOT, 'assets', 'brand'), join(OUT, 'assets'), { recursive: true });
+  /* O resumo dos ícones vai no endereço deles (?v=, no shell.mjs): sem isso, quem já cá esteve ficava uma semana com o
+     ícone antigo no separador. */
+  ASSET.icone = digest(Buffer.concat(['favicon.ico', 'favicon.svg', 'apple-touch-icon.png'].map((f) => readFileSync(join(ROOT, 'assets', 'brand', f)))));
   /* O aviso harmonizado da garantia legal, nos ficheiros oficiais da Comissão
      (SVG a cores e o PDF A4), para a página /legal/guarantee/. Não são
      obra-de-arte da loja e por isso não vivem em assets/brand. */
