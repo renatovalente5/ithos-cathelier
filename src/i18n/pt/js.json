@@ -166,6 +166,10 @@
   "lista.sairLigacaoMa": "Esta ligação não está certa. Para sair, responda a um dos nossos emails e tratamos disso.",
   "lista.sairFalhou": "Não foi possível sair da lista agora. Tente outra vez daqui a pouco.",
   "lista.sairTeste": "Isto é um email de teste: aqui, a ligação não tira ninguém da lista.",
+  "vales.saiu": "Pronto. Não voltamos a enviar-lhe vales por email.",
+  "vales.ligacaoMa": "Esta ligação não está completa. Copie-a inteira do email, ou responda-nos ao email e tratamos nós.",
+  "vales.falhou": "Não conseguimos tratar disto agora. Tente outra vez daqui a pouco.",
+  "vales.teste": "Isto é um email de teste: aqui, a ligação não muda nada.",
 
   "ordenar.rotulo": "Ordenar por",
   "ordenar.nossa": "A nossa ordem",

@@ -1105,6 +1105,11 @@ export function emailPage() {
       <p class="lede">${esc(t('paginas.email.sairEntrada'))}</p>
       <p style="margin-block-start:1.5rem"><button class="btn" type="button" data-lista-sair-botao>${esc(t('paginas.email.sair'))}</button></p>
     </div>
+    ${/* OS VALES (29 dez 2026): o «Deixar de receber vales» do email do vale
+        para a próxima compra vem aqui com ?vales=<token>. */ ''}<div data-lista-vales hidden>
+      <p class="lede">${esc(t('paginas.email.valesEntrada'))}</p>
+      <p style="margin-block-start:1.5rem"><button class="btn" type="button" data-lista-vales-botao>${esc(t('paginas.email.valesSair'))}</button></p>
+    </div>
     <p data-lista-nota role="status" hidden></p>
   </div>
 </section>`;

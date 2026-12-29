@@ -292,6 +292,8 @@
     "t": "Leave the list",
     "h": "cce98cf4751c"
   },
+  "email.valesEntrada": "One tap and you'll no longer receive the discount vouchers we email after a purchase.",
+  "email.valesSair": "Stop receiving vouchers",
   "cesto.stockInsuficiente": {
     "t": "There are not enough in stock for these quantities.",
     "h": "65990687ec27"

@@ -616,6 +616,10 @@
     "t": "This is a test email: here, the link does not take anyone off the list.",
     "h": "3bac2261ef88"
   },
+  "vales.saiu": "Done. We won't email you vouchers again.",
+  "vales.ligacaoMa": "This link isn't complete. Copy it whole from the email, or reply to the email and we'll do it for you.",
+  "vales.falhou": "We couldn't do this right now. Please try again shortly.",
+  "vales.teste": "This is a test email: here, the link doesn't change anything.",
   "ordenar.rotulo": {
     "t": "Sort by",
     "h": "1b8d52ae1c04"

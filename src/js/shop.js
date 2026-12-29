@@ -662,6 +662,35 @@ function paginaDaLista() {
      promoções), ou `teste` num email de teste. O Worker faz a saída na Resend
      (POST /lista, src/lista.js na API). A ligação da Resend traz `?` e `=`;
      o searchParams parte só no primeiro `=`, e ela chega inteira. */
+  /* OS VALES: ?vales=<token> é o «Deixar de receber vales» do email do vale
+     para a próxima compra (src/vales.js na API), ou `teste` num email de
+     teste. Pede um toque, como o de sair da lista. */
+  if (u.searchParams.has('vales')) {
+    $('[data-lista-entrar]', raiz).hidden = true;
+    const bloco = $('[data-lista-vales]', raiz);
+    const sair = $('[data-lista-vales-botao]', bloco);
+    const token = u.searchParams.get('vales');
+    bloco.hidden = false;
+    if (!token) { sair.hidden = true; dizer(tj('vales.ligacaoMa')); return; }
+    sair.addEventListener('click', async () => {
+      if (token === 'teste') { dizer(tj('vales.teste')); return; }
+      if (!API) { dizer(tj('vales.falhou')); return; }
+      sair.disabled = true;
+      try {
+        const r = await fetch(`${API}/vales/sair`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t: token }) });
+        if (r.ok) {
+          bloco.hidden = true;
+          dizer(tj('vales.saiu'));
+          history.replaceState(history.state, '', u.pathname);
+          return;
+        }
+        if (r.status === 400) { sair.hidden = true; dizer(tj('vales.ligacaoMa')); return; }
+        dizer(tj('vales.falhou'));
+      } catch { dizer(tj('vales.falhou')); }
+      sair.disabled = false;
+    });
+    return;
+  }
   if (u.searchParams.has('sair')) {
     $('[data-lista-entrar]', raiz).hidden = true;
     const bloco = $('[data-lista-sair]', raiz);
