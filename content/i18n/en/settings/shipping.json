@@ -23,6 +23,22 @@
     "t": "Weekdays from 9h to 19h; Saturdays from 10h to 12h30.",
     "h": "10dbd4f35e26"
   },
+  "campaigns.campanha-cjek81.title": {
+    "t": "New Year",
+    "h": "742ca77a640f"
+  },
+  "campaigns.campanha-cjek81.frase": {
+    "t": "Until 15 January, the code ITHOS2027 gives you €30 off lamps on orders over €130 (€20 off below that)",
+    "h": "e8d8e043f22f"
+  },
+  "campaigns.campanha-mtqbur.title": {
+    "t": "New Year",
+    "h": "742ca77a640f"
+  },
+  "campaigns.campanha-mtqbur.frase": {
+    "t": "Until 15 January, the code CATHELIER2027 gives you €5 off cathelier pieces on orders over €35",
+    "h": "2d10abf1118e"
+  },
   "campaigns.portes-gratis.title": {
     "t": "Free shipping",
     "h": "ec44803dfff4"
