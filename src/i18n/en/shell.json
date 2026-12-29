@@ -197,6 +197,10 @@
   "avisoCampanha.titulo": "Free shipping",
   "avisoCampanha.continuar": "Keep browsing",
   "avisoCampanha.fechar": "Close",
+  "avisoCampanha.codigo": "Code",
+  "avisoCampanha.copiar": "Copy",
+  "avisoCampanha.copiado": "Copied",
+  "avisoCampanha.noCesto": "It's already in your basket.",
   "pagamentos": {
     "t": "Accepted payments",
     "h": "2b3bd6e9d072"

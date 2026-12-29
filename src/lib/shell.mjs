@@ -386,10 +386,14 @@ function avisoCampanha({ brand, shipping, foto: daCapa, fotosDasCampanhas = {} }
   return campanhasLigadas(shipping).map((c, i) => [c, i]).filter(([c]) => daLoja(c, brand)).map(([c, i]) => {
   if (c.popup === false) return `<span data-sem-janela data-de="${esc(c.from || '')}" data-ate="${esc(c.to || '')}" hidden></span>`;
   /* Outro sítio onde vale também é outra campanha: volta a aparecer. */
-  const chave = [c.freeOver, c.from || '', c.to || '', c.title || '', (c.countries ?? []).join(' '), c.marca || '', c.tipo || '', c.sempre ? 's' : '', c.frase || ''].join('|');
+  /* O CÓDIGO DE UM CUPÃO (a promoção de Ano Novo, 29 dez 2026): na janela,
+     com «Copiar», que o põe também no cesto (shop.js). As guardas conferem a
+     forma; aqui, um que não sirva não aparece. */
+  const codigo = /^[A-Z0-9][A-Z0-9-]{2,23}$/.test(String(c.codigo ?? '')) ? c.codigo : '';
+  const chave = [c.freeOver, c.from || '', c.to || '', c.title || '', (c.countries ?? []).join(' '), c.marca || '', c.tipo || '', c.sempre ? 's' : '', c.frase || '', codigo].join('|');
   /* A fotografia da campanha, se a dona escolheu uma; senão a da capa da marca. */
   const foto = fotosDasCampanhas[c.id] ?? daCapa;
-  return `<dialog class="aviso-campanha" id="aviso-campanha-${i}" aria-labelledby="aviso-campanha-titulo-${i}"
+  return `<dialog class="aviso-campanha${codigo ? ' aviso-campanha--codigo' : ''}" id="aviso-campanha-${i}" aria-labelledby="aviso-campanha-titulo-${i}"
   data-de="${esc(c.from || '')}" data-ate="${esc(c.to || '')}" data-chave="${esc(chave)}" data-segundos="${segundosDaJanela(c)}">
   <form method="dialog"><button class="aviso-campanha__fechar" value="fechar" aria-label="${esc(t('shell.avisoCampanha.fechar'))}">${icon('close', 20)}</button></form>
   ${foto ? `<div class="aviso-campanha__foto"><img src="${esc(foto)}" alt="" width="960" height="540" loading="lazy" decoding="async"></div>` : ''}
@@ -398,6 +402,11 @@ function avisoCampanha({ brand, shipping, foto: daCapa, fotosDasCampanhas = {} }
     ${/* O mesmo texto duas vezes não (a dona escreveu a mesma frase no texto e
         na frase da faixa, 22 out 2026): fica só a linha da condição. */ ''}${String(c.texto ?? '').trim() && igualSemPontos(c.texto, condicaoDaCampanha(c, shipping)) === false ? `<p class="aviso-campanha__nota">${esc(c.texto.trim())}</p>` : ''}
     <p>${esc(condicaoDaCampanha(c, shipping))}</p>
+    ${codigo ? `<div class="aviso-campanha__codigo">
+      <p class="aviso-campanha__cod"><span>${esc(t('shell.avisoCampanha.codigo'))}</span> <strong>${esc(codigo)}</strong></p>
+      <button type="button" class="aviso-campanha__copiar" data-copiar-codigo="${esc(codigo)}" data-copiado="${esc(t('shell.avisoCampanha.copiado'))}" data-no-cesto="${esc(t('shell.avisoCampanha.noCesto'))}">${esc(t('shell.avisoCampanha.copiar'))}</button>
+    </div>
+    <p class="aviso-campanha__nocesto" data-codigo-no-cesto role="status"></p>` : ''}
     <form method="dialog"><button class="aviso-campanha__ok" value="ok">${esc(t('shell.avisoCampanha.continuar'))}</button></form>
   </div>
 </dialog>`;

@@ -2073,7 +2073,8 @@ async function basketPage() {
     if ((agora.cupaoPendente || null) !== pendente || (!pendente && agora.cupao?.codigo !== codigo)) return;
     if (r.cupao) { guardarCupao(r.cupao); dizerCupao(''); paint(); return; }
     /* Sem rede (ou à espera da janela das tentativas), nada muda: o código
-       que veio numa ligação fica para a próxima vez que o cesto abrir. */
+       que veio numa ligação, ou do «Copiar» da janela de uma campanha, fica
+       para a próxima vez que o cesto abrir. A frase não diz de onde veio. */
     if (!r.definitivo) return;
     guardarCupao(pendente ? agora.cupao ?? null : null);
     paint();
@@ -3789,6 +3790,22 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('pagehide', () => { if (ler() !== 'visto') contar(); });
   /* Clicar fora (no fundo escuro) fecha: o alvo é o próprio <dialog>. */
   d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  /* O CÓDIGO DA CAMPANHA (shell.mjs): «Copiar» põe-no na área de
+     transferência e no cesto, como uma ligação com ?cupao= (cupaoDaMorada), e
+     o cesto confere-o quando abrir. Sem área de transferência (um browser que a
+     recusa), fica no cesto na mesma, e a janela di-lo. */
+  for (const b of d.querySelectorAll('[data-copiar-codigo]')) {
+    b.addEventListener('click', async () => {
+      const codigo = b.dataset.copiarCodigo;
+      const cur = basket();
+      cur.cupaoPendente = codigo;
+      setBasket(cur);
+      try { await navigator.clipboard.writeText(codigo); } catch { /* fica no cesto */ }
+      b.textContent = b.dataset.copiado;
+      const s = d.querySelector('[data-codigo-no-cesto]');
+      if (s) s.textContent = b.dataset.noCesto;
+    });
+  }
   agendar();
 });
 

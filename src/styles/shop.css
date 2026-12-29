@@ -2039,6 +2039,22 @@ html[data-js='yes'] .product__lead[data-lead]:not([data-lead-ready]) { visibilit
   background: var(--accent-ink); color: var(--accent); font: 600 .95rem/1.2 var(--font-body); cursor: pointer;
 }
 .aviso-campanha__fechar:focus-visible, .aviso-campanha__ok:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
+/* O código de um cupão (shell.mjs): o código num fundo um pouco mais escuro,
+   sem contorno, e «Copiar» como botão principal; o «Continuar» passa a ligação. */
+.aviso-campanha__codigo { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem; margin-top: .2rem; }
+.aviso-campanha__texto .aviso-campanha__cod {
+  padding: .55rem 1rem; border-radius: var(--pill, 999px); background: rgb(0 0 0 / .1);
+  background: color-mix(in srgb, var(--accent-ink) 12%, transparent); font-size: 1rem; line-height: 1.2;
+}
+.aviso-campanha__cod span { font-size: .85rem; opacity: .8; }
+.aviso-campanha__cod strong { font-weight: 700; letter-spacing: .08em; overflow-wrap: anywhere; }
+.aviso-campanha__copiar {
+  min-height: 44px; padding: .6rem 1.3rem; border: 0; border-radius: var(--pill, 999px);
+  background: var(--accent-ink); color: var(--accent); font: 600 .95rem/1.2 var(--font-body); cursor: pointer;
+}
+.aviso-campanha__copiar:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
+.aviso-campanha__texto .aviso-campanha__nocesto { font-size: .95rem; min-height: 1.4em; }
+.aviso-campanha--codigo .aviso-campanha__ok { background: transparent; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
 @media (prefers-reduced-motion: no-preference) {
   .aviso-campanha[open] { animation: aviso-campanha-entra .28s ease-out; }
   .aviso-campanha[open]::backdrop { animation: aviso-campanha-fundo .28s ease-out; }

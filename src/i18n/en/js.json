@@ -541,8 +541,8 @@
     "h": "5f4a842eb285"
   },
   "cupao.ligacao": {
-    "t": "The coupon {codigo} from the link was not applied: {motivo}",
-    "h": "22db37ec43b9"
+    "t": "The coupon {codigo} was not applied: {motivo}",
+    "h": "b1c17e67090e"
   },
   "avisar.oQue": {
     "t": "{nome} — {valor}",

@@ -83,6 +83,10 @@ for (const c of shipping.active) {
     if (c?.active && c.tipo !== 'aviso' && !(c.freeOver > 0) && c.sempre !== true) warnings.push(`shipping.json: a ${nome} está ligada sem valor — nada fica grátis, e o site não mostra janela nem faixa`);
     if (c?.marca !== undefined && !['ithos', 'cathelier'].includes(c.marca)) die(`shipping.json: ${nome}: a marca é «${c.marca}» — só «ithos», «cathelier» ou nenhuma (as duas)`);
     if (c?.segundos !== undefined && !(Number.isInteger(c.segundos) && c.segundos >= 0 && c.segundos <= 300)) die(`shipping.json: ${nome}: segundos «${c.segundos}» — um número inteiro de 0 a 300`);
+    /* O código de um cupão, mostrado na janela com «Copiar» (a promoção de Ano
+       Novo, 29 dez 2026): a forma dos códigos do Worker (src/cupoes.js,
+       normalizarCodigo), já em maiúsculas. Vai para o HTML de todas as páginas. */
+    if (c?.codigo !== undefined && c.codigo !== '' && (typeof c.codigo !== 'string' || !/^[A-Z0-9][A-Z0-9-]{2,23}$/.test(c.codigo))) die(`shipping.json: ${nome}: o código «${c.codigo}» — de 3 a 24 letras maiúsculas sem acento, algarismos e hífenes`);
     if (c?.from && c?.to && c.to < c.from) warnings.push(`shipping.json: a ${nome} acaba (${c.to}) antes de começar (${c.from}) — nunca está em vigor`);
   }
 }
