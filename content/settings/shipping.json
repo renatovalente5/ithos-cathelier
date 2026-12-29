@@ -85,6 +85,36 @@
   ],
   "campaigns": [
     {
+      "id": "campanha-cjek81",
+      "active": true,
+      "title": "Ano Novo",
+      "freeOver": 0,
+      "countries": [],
+      "from": "2027-01-01",
+      "to": "2027-01-15",
+      "popup": true,
+      "nome": "Ano Novo ithos",
+      "tipo": "aviso",
+      "marca": "ithos",
+      "frase": "Até 15 de janeiro, o código ITHOS2027 desconta 30 € nos candeeiros em compras a partir de 130 € (20 € abaixo disso)",
+      "codigo": "ITHOS2027"
+    },
+    {
+      "id": "campanha-mtqbur",
+      "active": true,
+      "title": "Ano Novo",
+      "freeOver": 0,
+      "countries": [],
+      "from": "2027-01-01",
+      "to": "2027-01-15",
+      "popup": true,
+      "nome": "Ano Novo cathelier",
+      "tipo": "aviso",
+      "marca": "cathelier",
+      "frase": "Até 15 de janeiro, o código CATHELIER2027 desconta 5 € nas peças cathelier em compras a partir de 35 €",
+      "codigo": "CATHELIER2027"
+    },
+    {
       "id": "portes-gratis",
       "active": false,
       "title": "Envio gratuito",
