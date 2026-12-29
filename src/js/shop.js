@@ -529,30 +529,48 @@ function descontoDoCupao(cupao, linhas, shippingCents) {
   const elegiveis = linhas.filter((p) => !cupao.marca || p.brand === cupao.marca);
   if (!elegiveis.length) return { nota: tj(`cupao.soMarca.${cupao.marca}`, { codigo: cupao.codigo }) };
   const base = elegiveis.reduce((t, p) => t + Math.round(p.total * 100), 0);
-  const minimo = Math.round((Number(cupao.minimo) || 0) * 100);
+  /* Os escalões (o vale para a próxima compra; aplicarCupao no Worker): o
+     desconto sobe com o valor das peças, e o primeiro `desde` é um mínimo. */
+  const escaloes = cupao.tipo === 'valor' && Array.isArray(cupao.escaloes) && cupao.escaloes.length
+    ? [...cupao.escaloes].sort((a, b) => Number(a.desde) - Number(b.desde)) : null;
+  const minimo = Math.round(Math.max(Number(cupao.minimo) || 0, escaloes ? Number(escaloes[0].desde) || 0 : 0) * 100);
   if (minimo && base < minimo) {
     return { nota: tj(cupao.marca ? `cupao.minimoMarca.${cupao.marca}` : 'cupao.minimo', { codigo: cupao.codigo, minimo: dinheiro(minimo / 100), falta: dinheiro((minimo - base) / 100) }) };
   }
   const goodsCents = linhas.reduce((t, p) => t + Math.round(p.total * 100), 0);
   let desconto = 0;
   let portes = shippingCents;
+  let nota = '';
   if (cupao.tipo === 'percentagem') desconto = Math.round((base * cupao.valor) / 100);
-  else if (cupao.tipo === 'valor') desconto = Math.min(Math.round(cupao.valor * 100), base);
-  else if (cupao.tipo === 'portes') portes = 0;
+  else if (cupao.tipo === 'valor') {
+    let valor = cupao.valor;
+    if (escaloes) {
+      const chegou = escaloes.filter((x) => Math.round(Number(x.desde) * 100) <= base);
+      valor = chegou[chegou.length - 1].valor;
+      /* Diz quanto falta para o escalão seguinte: é o que leva a juntar uma peça. */
+      const seguinte = escaloes[chegou.length];
+      if (seguinte) {
+        nota = tj(cupao.marca ? `cupao.escalaoMarca.${cupao.marca}` : 'cupao.escalao', {
+          codigo: cupao.codigo, falta: dinheiro((Math.round(Number(seguinte.desde) * 100) - base) / 100), valor: dinheiro(Number(seguinte.valor)),
+        });
+      }
+    }
+    desconto = Math.min(Math.round(valor * 100), base);
+  } else if (cupao.tipo === 'portes') portes = 0;
   const bruto = goodsCents + portes;
   desconto = Math.max(0, Math.min(desconto, bruto - 100));
   /* Sem efeito (portes grátis numa encomenda que já os tem, ou um desconto
      que o mínimo de 1 € come): não se manda, e não gasta um uso -- o Worker
      faz o mesmo (aplicarCupao, `semEfeito`). */
   if (desconto === 0 && portes === shippingCents) return { nota: cupao.tipo === 'portes' ? tj('cupao.jaGratis') : tj('cupao.naoChega') };
-  return { aplica: true, desconto, portes, nota: '' };
+  return { aplica: true, desconto, portes, nota };
 }
 
 /* A tentativa anterior deste cesto com o mesmo cupão (o pagamento falhou e o
    comprador voltou): o uso que ela prendeu é dele (src/cupoes.js, reservar). */
 const anteriorDoCupao = (cur, codigo) => (cur.cupaoReserva?.codigo === codigo ? cur.cupaoReserva.id : undefined);
 /* O que o cesto mostrou, para o checkout recusar se o cupão mudou entretanto. */
-const cupaoVisto = (c) => ({ tipo: c.tipo, valor: c.valor ?? null, marca: c.marca ?? null, minimo: c.minimo ?? null });
+const cupaoVisto = (c) => ({ tipo: c.tipo, valor: c.valor ?? null, marca: c.marca ?? null, minimo: c.minimo ?? null, escaloes: c.escaloes ?? null });
 
 /* Pergunta ao Worker por um código. `definitivo`: o Worker respondeu que não
    serve (e o cesto deixa-o); sem rede, fica como estava. */

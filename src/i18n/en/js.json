@@ -521,6 +521,9 @@
     "t": "Coupon {codigo} applies to cathelier pieces from {minimo}: {falta} to go.",
     "h": "0fe88e21041a"
   },
+  "cupao.escalao": "Add {falta} more and coupon {codigo} gives {valor} off.",
+  "cupao.escalaoMarca.ithos": "Add {falta} more in ithos lamps and coupon {codigo} gives {valor} off.",
+  "cupao.escalaoMarca.cathelier": "Add {falta} more in cathelier pieces and coupon {codigo} gives {valor} off.",
   "cupao.jaGratis": {
     "t": "Shipping on this order is already free.",
     "h": "3b7356ea8689"
