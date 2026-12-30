@@ -2153,7 +2153,7 @@ html[data-js='yes'] .product__lead[data-lead]:not([data-lead-ready]) { visibilit
 .map__retirar { min-height: 44px; padding: .25rem 0; border: 0; background: none; font: inherit; font-size: 14px; color: var(--ink-soft, var(--ink)); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .map__retirar:hover { color: var(--accent); }
 
-/* ——— assinatura-r-digital 1.4.0: vem de ~/Websites/_ferramentas/assinatura-r-digital; atualiza-se com o instalar.mjs de lá ——— */
+/* ——— assinatura-r-digital 1.5.0: vem de ~/Websites/_ferramentas/assinatura-r-digital; atualiza-se com o instalar.mjs de lá ——— */
 /* A cor e o tamanho das letras são os do «©» de cada site: dão-se em .assinatura-rd, na folha dele. O fundo é um véu por cima da cor do rodapé. */
 .assinatura-rd { display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); text-transform: none; white-space: nowrap; background: rgb(0 0 0 / .05); background: color-mix(in srgb, currentColor 9%, transparent); }
 .assinatura-rd--escuro { background: rgb(0 0 0 / .22); }
